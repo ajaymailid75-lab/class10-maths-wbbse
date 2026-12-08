@@ -1,1989 +1,951 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="theme-color" content="#1E358E">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>eDU Brain Education | कक्षा 10 (WBBSE) गणित — अध्यायवार प्रश्न एवं उत्तर बैंक</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>eDU Brain Education | कक्षा 10 (WBBSE) गणित</title>
+  <meta name="theme-color" content="#1a3c8b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="eDU Maths 10" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="LOGO PRFECT.png" />
 
-    <!-- Google Fonts: Noto Sans Devanagari, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Noto Sans Devanagari"', 'Inter', 'system-ui', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                    },
-                    colors: {
-                        brandBlue: {
-                            50: '#EFF6FF',
-                            100: '#DBEAFE',
-                            600: '#2563EB',
-                            800: '#1E40AF',
-                            900: '#1E358E',
-                            950: '#152566',
-                        },
-                        brandOrange: {
-                            50: '#FFF7ED',
-                            100: '#FFEDD5',
-                            500: '#EC5220',
-                            600: '#D94414',
-                            700: '#B8340B',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+  <!-- KaTeX for Math Rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 
-    <!-- KaTeX for Mathematical Formula Rendering -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="window.katexLoaded = true; if(window.renderAllMath) window.renderAllMath();"></script>
-
-    <style>
-        body {
-            background-color: #F8FAFC;
-            color: #0F172A;
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-        }
-
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Dynamic Reader Font Scaling for Mobile & Smart Board */
-        .reader-scale-sm { font-size: 0.92rem; line-height: 1.65; }
-        .reader-scale-md { font-size: 1.05rem; line-height: 1.75; }
-        .reader-scale-lg { font-size: 1.22rem; line-height: 1.85; }
-        .reader-scale-xl { font-size: 1.38rem; line-height: 1.95; }
-
-        .katex-display {
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding: 0.35rem 0;
-            margin: 0.5rem 0;
-        }
-
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background: #FFFFFF !important;
-                color: #000000 !important;
-            }
-            .print-card {
-                box-shadow: none !important;
-                border: 1px solid #CBD5E1 !important;
-                break-inside: avoid;
-                margin-bottom: 1rem !important;
-            }
-            .solution-content {
-                display: block !important;
-            }
-        }
-    </style>
+  <style>
+    :root {
+      --navy: #1a3c8b;
+      --navy-dark: #0f2964;
+      --orange: #e85d22;
+      --font-scale: 1;
+    }
+    body {
+      font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .selectable { user-select: text; }
+    .dynamic-text { font-size: calc(1rem * var(--font-scale)); }
+    .dynamic-title { font-size: calc(1.125rem * var(--font-scale)); }
+    .brand-gradient {
+      background: linear-gradient(135deg, #0f2964 0%, #1a3c8b 65%, #244ca8 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 sm:pb-12">
+<body class="min-h-screen flex flex-col">
 
-    <!-- Top Sticky Brand Header -->
-    <header class="sticky top-0 z-40 bg-brandBlue-900 text-white shadow-lg border-b-4 border-brandOrange-500 no-print">
-        <div class="max-w-5xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-            <!-- Brand Identity & Custom Logo -->
-            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0 cursor-pointer" onclick="switchTab('chapters')">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0 border-2 border-brandOrange-500/40">
-                    <img src="LOGO PRFECT.png" alt="eDU Brain Education Logo" class="w-full h-full object-contain"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <!-- Custom Vector Recreation of LOGO PRFECT.png -->
-                    <svg style="display:none;" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="eDU Brain Education Emblem">
-                        <!-- Royal Navy Blue (#1E358E) Brain/Head Abstract Figure -->
-                        <path d="M102 14 C56 14, 14 54, 12 106 C10 148, 38 172, 68 168 C94 164, 108 134, 94 106 C84 86, 68 84, 66 78 C64 72, 74 74, 86 78 C100 82, 114 84, 122 86 C126 98, 124 114, 130 116 C137 118, 142 104, 138 86 C136 78, 148 70, 152 56 C158 32, 136 14, 102 14 Z" fill="#1E358E"/>
-                        <!-- White Graduation Mortarboard Diamond -->
-                        <polygon points="118,24 139,33 118,41 97,33" fill="#FFFFFF"/>
-                        <!-- White Head Circle -->
-                        <circle cx="118" cy="57" r="16" fill="#FFFFFF"/>
-                        <!-- Vibrant Orange (#EC5220) Crescent Swoosh -->
-                        <path d="M154 22 C186 58, 192 124, 150 168 C126 192, 92 198, 86 192 C82 188, 94 178, 112 162 C148 130, 168 78, 152 28 C150 22, 152 20, 154 22 Z" fill="#EC5220"/>
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight leading-tight truncate">
-                            <span class="text-brandOrange-500">eDU</span> Brain Education
-                        </h1>
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-brandOrange-500 text-white uppercase tracking-wider shadow-xs">
-                            ONLY MATHS
-                        </span>
-                    </div>
-                    <p class="text-[11px] sm:text-xs text-blue-100 font-medium truncate">
-                        कक्षा 10 (WBBSE) गणित • अध्यायवार प्रश्न एवं उत्तर बैंक
-                    </p>
-                </div>
-            </div>
-
-            <!-- Right Controls: Font Size + Student/Admin Toggle -->
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <div class="hidden sm:flex items-center bg-brandBlue-950/70 rounded-xl p-1 border border-blue-700/60" title="अक्षर का आकार बदलें">
-                    <button onclick="changeFontSize(-1)" class="px-2 py-1 text-xs font-bold text-blue-200 hover:text-white rounded-lg hover:bg-brandBlue-800 transition">A-</button>
-                    <button onclick="resetFontSize()" class="px-2 py-1 text-xs font-bold text-white rounded-lg bg-brandBlue-800">A</button>
-                    <button onclick="changeFontSize(1)" class="px-2 py-1 text-xs font-bold text-blue-200 hover:text-white rounded-lg hover:bg-brandBlue-800 transition">A+</button>
-                </div>
-
-                <button id="headerAdminBtn" onclick="handleAdminNavClick()"
-                        class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition shadow-sm bg-white/10 hover:bg-white/20 text-white border border-white/20">
-                    <span id="adminBtnIcon">🔐</span>
-                    <span id="adminBtnLabel">एडमिन मोड</span>
-                </button>
-            </div>
+  <!-- PWA Install Banner (Shows automatically on Student Phones) -->
+  <div id="installBanner" class="hidden bg-gradient-to-r from-[#e85d22] to-[#d94e14] text-white px-4 py-2.5 shadow-md sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img src="LOGO PRFECT.png" alt="Logo" class="w-9 h-9 rounded-lg bg-white p-1 object-contain shadow" onerror="this.style.display='none'" />
+        <div>
+          <p class="text-xs font-extrabold leading-tight">eDU Brain Maths App इंस्टॉल करें</p>
+          <p class="text-[11px] text-orange-100">फ़ोन की होम स्क्रीन से सीधे खोलें (Free)</p>
         </div>
-
-        <!-- Secondary Desktop/Tablet Navigation Bar -->
-        <nav class="bg-brandBlue-950/85 border-t border-blue-800/70 hidden sm:block">
-            <div class="max-w-5xl mx-auto px-5 flex items-center justify-between">
-                <div class="flex space-x-2 py-1.5">
-                    <button onclick="switchTab('chapters')" data-tab="chapters" class="nav-tab px-4 py-1.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-brandOrange-500 text-white">
-                        <span>📚</span> अध्यायवार प्रश्न एवं PDF (Chapters)
-                    </button>
-                    <button onclick="switchTab('years')" data-tab="years" class="nav-tab px-4 py-1.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-blue-200 hover:bg-brandBlue-800">
-                        <span>📅</span> वर्षवार फ़िल्टर (2017–2026+)
-                    </button>
-                    <button onclick="switchTab('syllabus')" data-tab="syllabus" class="nav-tab px-4 py-1.5 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-blue-200 hover:bg-brandBlue-800">
-                        <span>🎯</span> WBBSE अंक विभाजन
-                    </button>
-                </div>
-                <div class="flex items-center gap-2 text-xs text-blue-200">
-                    <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 font-medium">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ऑफ़लाइन + PDF स्टोरेज तैयार
-                    </span>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Mobile Sticky Sub-Toolbar -->
-    <div class="sm:hidden bg-white border-b border-slate-200 px-3 py-2 flex items-center justify-between gap-2 sticky top-[62px] z-30 shadow-2xs no-print">
-        <div class="flex items-center gap-1 bg-slate-100 rounded-xl p-1">
-            <button onclick="changeFontSize(-1)" class="px-2.5 py-1 text-xs font-bold text-slate-700 bg-white rounded-lg shadow-2xs active:scale-95">A-</button>
-            <button onclick="resetFontSize()" class="px-2 py-1 text-xs font-bold text-brandBlue-900">अक्षर</button>
-            <button onclick="changeFontSize(1)" class="px-2.5 py-1 text-xs font-bold text-slate-700 bg-white rounded-lg shadow-2xs active:scale-95">A+</button>
-        </div>
-        <div class="flex items-center gap-1.5">
-            <button onclick="toggleAllSolutions(true)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 active:scale-95">
-                सभी उत्तर देखें
-            </button>
-            <button onclick="toggleAllSolutions(false)" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 active:scale-95">
-                अभ्यास मोड
-            </button>
-        </div>
-    </div>
-
-    <!-- Main Content Container -->
-    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-5 pt-4 space-y-4">
-
-        <!-- VIEW 1: CHAPTER-WISE Q&A + PDF BANK (PRIMARY VIEW) -->
-        <section id="view-chapters" class="space-y-4">
-            <!-- Chapter Directory Overview OR Active Chapter Workspace -->
-            <div id="chapterDirectoryView" class="space-y-4">
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-brandOrange-600">WBBSE कक्षा 10 • गणित प्रकाश (Ganit Prakash)</span>
-                            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">अध्याय चुनें (Select Chapter)</h2>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="handleAdminNavClick()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brandBlue-900 hover:bg-brandBlue-800 text-white shadow-xs transition">
-                                + PDF / प्रश्न जोड़ें
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Chapter Search Input -->
-                    <div class="relative">
-                        <input type="text" id="chapterSearchInput" oninput="renderChapterGrid()"
-                               placeholder="अध्याय का नाम खोजें (जैसे: द्विघात समीकरण, सरल ब्याज, वृत्त, त्रिकोणमिति, बेलन...)"
-                               class="w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brandBlue-600 focus:bg-white transition">
-                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <!-- 24 WBBSE Chapters Responsive Grid -->
-                <div id="chaptersGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-
-            <!-- Active Chapter Detail Workspace (Hidden until a chapter is opened) -->
-            <div id="chapterDetailView" class="hidden space-y-4">
-                <!-- Back Button & Chapter Header Banner -->
-                <div class="bg-gradient-to-r from-brandBlue-900 via-brandBlue-800 to-brandBlue-950 text-white rounded-2xl p-4 sm:p-5 shadow-md border-l-4 border-brandOrange-500 space-y-3">
-                    <div class="flex items-center justify-between gap-2 no-print">
-                        <button onclick="closeChapterDetail()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white transition">
-                            <span>←</span> सभी अध्याय (All Chapters)
-                        </button>
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="window.print()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 text-white">
-                                🖨️ प्रिंट / PDF
-                            </button>
-                            <button onclick="openAdminForCurrentChapter()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-brandOrange-500 hover:bg-brandOrange-600 text-white shadow-xs">
-                                + PDF / प्रश्न जोड़ें
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="activeChapterHeaderInfo">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-
-                <!-- Sub-Tabs inside Selected Chapter: PDFs vs Editable Hindi Q&As -->
-                <div class="bg-white rounded-2xl p-2 shadow-xs border border-slate-200 flex items-center gap-2 no-print">
-                    <button id="subTabBtn-all" onclick="setChapterSubTab('all')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition bg-brandBlue-900 text-white">
-                        📑 दोनों देखें (PDF + प्रश्न-उत्तर)
-                    </button>
-                    <button id="subTabBtn-pdfs" onclick="setChapterSubTab('pdfs')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-                        📄 अध्याय PDF (<span id="chapterPdfCountBadge">0</span>)
-                    </button>
-                    <button id="subTabBtn-qa" onclick="setChapterSubTab('qa')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold transition text-slate-600 hover:bg-slate-100">
-                        ✍️ संपादित प्रश्न-उत्तर (<span id="chapterQaCountBadge">0</span>)
-                    </button>
-                </div>
-
-                <!-- SECTION A: CHAPTER PDFs & BUILT-IN VIEWER -->
-                <div id="chapterPdfsSection" class="space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm sm:text-base font-extrabold text-brandBlue-900 flex items-center gap-2">
-                            <span>📄</span> अध्याय प्रश्न-उत्तर PDF फ़ाइलें (Hindi Question-Answer PDFs)
-                        </h3>
-                        <button onclick="openAdminForCurrentChapter('pdf')" class="text-xs font-bold text-brandOrange-600 hover:underline no-print">
-                            + नया PDF अपलोड करें
-                        </button>
-                    </div>
-
-                    <div id="chapterPdfListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <!-- Populated dynamically -->
-                    </div>
-
-                    <!-- Inline Mobile/Desktop PDF Reader Frame -->
-                    <div id="inlinePdfViewerCard" class="hidden bg-white rounded-2xl border-2 border-brandBlue-900/20 shadow-md overflow-hidden">
-                        <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between gap-2">
-                            <div class="min-w-0">
-                                <p id="viewerPdfTitle" class="text-xs sm:text-sm font-bold truncate">PDF Reader</p>
-                                <p id="viewerPdfSubtitle" class="text-[11px] text-slate-300 truncate"></p>
-                            </div>
-                            <div class="flex items-center gap-2 shrink-0">
-                                <a id="viewerOpenNewTabBtn" href="#" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-brandOrange-500 hover:bg-brandOrange-600 text-white text-xs font-bold">
-                                    ↗ अलग टैब में खोलें
-                                </a>
-                                <button onclick="closeInlinePdfViewer()" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold">
-                                    ✕ बंद करें
-                                </button>
-                            </div>
-                        </div>
-                        <div class="w-full h-[68vh] sm:h-[78vh] bg-slate-200 relative">
-                            <iframe id="pdfViewerIframe" src="" class="w-full h-full border-0" title="Hindi Question Answer PDF Viewer"></iframe>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- SECTION B: EDITABLE HINDI QUESTIONS & STEP-BY-STEP SOLUTIONS -->
-                <div id="chapterQaSection" class="space-y-3">
-                    <div class="bg-white rounded-2xl p-3.5 shadow-xs border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 no-print">
-                        <div class="flex-1 relative">
-                            <input type="text" id="chapterQaSearchInput" oninput="renderChapterQuestions()"
-                                   placeholder="इस अध्याय के प्रश्नों में खोजें (जैसे: 2024, सिद्ध करें, मान ज्ञात करें...)"
-                                   class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brandBlue-600">
-                            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                            </svg>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <select id="chapterYearFilterSelect" onchange="renderChapterQuestions()" class="px-3 py-2 text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl">
-                                <option value="ALL">सभी वर्ष (All Years)</option>
-                            </select>
-                            <button onclick="toggleAllSolutions(true)" class="hidden sm:inline-block px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
-                                सभी उत्तर दिखाएं
-                            </button>
-                            <button onclick="toggleAllSolutions(false)" class="hidden sm:inline-block px-3 py-2 rounded-xl text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200">
-                                छुपाएं
-                            </button>
-                        </div>
-                    </div>
-
-                    <div id="chapterQuestionsContainer" class="space-y-3.5 reader-scale-md">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 2: YEAR-WISE FILTER VIEW (2017–2026+) -->
-        <section id="view-years" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-brandOrange-600">माध्यमिक परीक्षा प्रश्न संग्रह</span>
-                    <h2 class="text-lg font-extrabold text-slate-900">वर्ष के अनुसार प्रश्न एवं PDF देखें</h2>
-                </div>
-                <div id="yearFilterChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-                    <!-- Populated dynamically -->
-                </div>
-            </div>
-            <div id="yearFilteredResults" class="space-y-3.5 reader-scale-md">
-                <!-- Populated dynamically -->
-            </div>
-        </section>
-
-        <!-- VIEW 3: WBBSE SYLLABUS & MARKS DISTRIBUTION -->
-        <section id="view-syllabus" class="hidden space-y-4">
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200 text-center space-y-3">
-                <div class="w-20 h-20 mx-auto rounded-3xl bg-slate-50 p-2.5 shadow-inner border-2 border-brandOrange-500/30 flex items-center justify-center">
-                    <img src="LOGO PRFECT.png" alt="eDU Brain Education Logo" class="w-full h-full object-contain"
-                         onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
-                    <svg style="display:none;" viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M102 14 C56 14, 14 54, 12 106 C10 148, 38 172, 68 168 C94 164, 108 134, 94 106 C84 86, 68 84, 66 78 C64 72, 74 74, 86 78 C100 82, 114 84, 122 86 C126 98, 124 114, 130 116 C137 118, 142 104, 138 86 C136 78, 148 70, 152 56 C158 32, 136 14, 102 14 Z" fill="#1E358E"/>
-                        <polygon points="118,24 139,33 118,41 97,33" fill="#FFFFFF"/>
-                        <circle cx="118" cy="57" r="16" fill="#FFFFFF"/>
-                        <path d="M154 22 C186 58, 192 124, 150 168 C126 192, 92 198, 86 192 C82 188, 94 178, 112 162 C148 130, 168 78, 152 28 C150 22, 152 20, 154 22 Z" fill="#EC5220"/>
-                    </svg>
-                </div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-brandBlue-900">
-                    <span class="text-brandOrange-500">eDU</span> Brain Education
-                </h2>
-                <p class="text-sm font-bold text-slate-700">कक्षा 10 (WBBSE माध्यमिक) — केवल गणित (ONLY MATHS) • हिंदी माध्यम</p>
-                <p class="text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                    पश्चिम बंगाल माध्यमिक शिक्षा बोर्ड (WBBSE) के कक्षा 10 के छात्रों के लिए विशेष रूप से निर्मित डिजिटल प्रश्न-उत्तर बैंक। यहाँ प्रत्येक अध्याय के पिछले 10 वर्षों के प्रश्न एवं हल PDF और संपादन योग्य (Editable) रूप में उपलब्ध हैं।
-                </p>
-            </div>
-
-            <div class="bg-white rounded-2xl p-5 shadow-xs border border-slate-200 space-y-3">
-                <h3 class="text-base font-extrabold text-brandBlue-900">📊 WBBSE कक्षा 10 गणित अंक विभाजन (कुल 90 अंक लिखित + 10 प्रोजेक्ट)</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">1. अंकगणित (Arithmetic)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">12 अंक</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">2. बीजगणित (Algebra)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">15 अंक</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">3. ज्यामिति (Geometry)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">20 अंक</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">4. त्रिकोणमिति (Trigonometry)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">18 अंक</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">5. क्षेत्रमिति (Mensuration)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">13 अंक</span>
-                    </div>
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center">
-                        <span class="font-bold text-slate-800">6. सांख्यिकी (Statistics)</span>
-                        <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 font-extrabold text-xs">12 अंक</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 4: ADMIN STUDIO (UPLOAD/EDIT PDFs, EDIT HINDI Q&As, MANAGE CHAPTERS) -->
-        <section id="view-admin" class="hidden space-y-4">
-            <!-- Admin Top Banner -->
-            <div class="bg-brandBlue-950 text-white rounded-2xl p-4 sm:p-5 shadow-md border-l-4 border-brandOrange-500 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded-md bg-brandOrange-500 text-white text-[11px] font-extrabold">एडमिन स्टूडियो सक्रिय</span>
-                        <span class="text-xs text-blue-200">IndexedDB PDF + Text Storage</span>
-                    </div>
-                    <h2 class="text-lg sm:text-xl font-extrabold mt-1">अध्यायवार PDF अपलोड एवं प्रश्न-उत्तर संपादन</h2>
-                    <p class="text-xs text-blue-200">यहाँ आप हिंदी PDF अपलोड कर सकते हैं, PDF का नाम/विवरण बदल सकते हैं, या सीधे हिंदी में प्रश्न-उत्तर जोड़ व संपादित कर सकते हैं।</p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="openChangePinModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20">
-                        🔑 PIN बदलें
-                    </button>
-                    <button onclick="lockAdminMode()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white">
-                        🔒 छात्र मोड में जाएं
-                    </button>
-                </div>
-            </div>
-
-            <!-- Admin Mode Switcher Pills -->
-            <div class="bg-white rounded-2xl p-2 shadow-xs border border-slate-200 grid grid-cols-3 gap-2">
-                <button id="adminToolTab-pdf" onclick="switchAdminTool('pdf')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition bg-brandOrange-500 text-white">
-                    📄 1. अध्याय PDF अपलोड / एडिट
-                </button>
-                <button id="adminToolTab-qa" onclick="switchAdminTool('qa')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-700 hover:bg-slate-100">
-                    ✍️ 2. हिंदी प्रश्न-उत्तर लिखें / एडिट
-                </button>
-                <button id="adminToolTab-chapters" onclick="switchAdminTool('chapters')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition text-slate-700 hover:bg-slate-100">
-                    📚 3. अध्याय व बैकअप प्रबंधन
-                </button>
-            </div>
-
-            <!-- ADMIN TOOL 1: CHAPTER PDF UPLOADER & EDITOR -->
-            <div id="adminToolSection-pdf" class="space-y-4">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border-2 border-brandOrange-500/20 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div>
-                            <span id="pdfEditorBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandOrange-100 text-brandOrange-700">नया अध्याय PDF जोड़ें</span>
-                            <h3 id="pdfEditorTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">हिंदी प्रश्न-उत्तर PDF अपलोड या लिंक करें</h3>
-                        </div>
-                        <button id="cancelPdfEditBtn" onclick="resetPdfForm()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                            रद्द करें (Cancel)
-                        </button>
-                    </div>
-
-                    <input type="hidden" id="editingPdfId" value="">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">अध्याय चुनें (Select Chapter) *</label>
-                            <select id="pdfFormChapterSelect" class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-brandBlue-600 font-semibold"></select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">PDF शीर्षक (Title in Hindi) *</label>
-                            <input type="text" id="pdfFormTitleInput" placeholder="जैसे: पिछले 10 वर्षों के हल सहित प्रश्न-उत्तर (2017–2026)"
-                                   class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-brandBlue-600">
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">वर्ष / सत्र टैग (Year Tag)</label>
-                            <input type="text" id="pdfFormYearTagInput" value="2017–2026 (10 Years)" placeholder="जैसे: 2017–2026 या माध्यमिक 2027"
-                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">संक्षिप्त विवरण (Optional Note)</label>
-                            <input type="text" id="pdfFormNoteInput" placeholder="जैसे: MCQ, लघु उत्तरीय एवं 5 अंकों के सभी प्रश्नों के हल"
-                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white">
-                        </div>
-                    </div>
-
-                    <!-- Dual Source Choice: Upload Local PDF File (IndexedDB) OR Web/Drive URL -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                        <div class="space-y-1.5">
-                            <label class="block text-xs font-extrabold text-brandBlue-900">विकल्प A: अपने मोबाइल/कंप्यूटर से PDF फ़ाइल चुनें *</label>
-                            <input type="file" id="pdfFileInput" accept="application/pdf"
-                                   class="block w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-brandBlue-900 file:text-white hover:file:bg-brandBlue-800 cursor-pointer">
-                            <p id="existingPdfFileHint" class="text-[11px] text-slate-500">सीधे डिवाइस में सुरक्षित (IndexedDB) — बिना इंटरनेट के भी खुलेगा।</p>
-                        </div>
-                        <div class="space-y-1.5">
-                            <label class="block text-xs font-extrabold text-brandOrange-700">विकल्प B: या Google Drive / Web PDF लिंक पेस्ट करें</label>
-                            <input type="url" id="pdfUrlInput" placeholder="https://drive.google.com/file/d/.../preview"
-                                   class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-brandOrange-500">
-                            <p class="text-[11px] text-slate-500">Google Drive लिंक के लिए 'Anyone with the link' सेट करें।</p>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-end">
-                        <button type="button" onclick="saveChapterPdf()"
-                                class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-extrabold bg-brandOrange-500 hover:bg-brandOrange-600 text-white shadow-md transition flex items-center justify-center gap-2">
-                            <span>💾</span> <span id="savePdfBtnText">अध्याय में PDF सुरक्षित करें</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Stored PDFs List for Editing / Replacing / Deleting -->
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-base font-extrabold text-slate-900">संग्रहीत अध्याय PDF सूची (Edit / Replace PDFs)</h3>
-                        <select id="adminPdfChapterFilter" onchange="renderAdminPdfList()" class="px-3 py-1.5 text-xs font-bold border border-slate-300 rounded-xl bg-slate-50">
-                            <option value="ALL">सभी अध्याय (All Chapters)</option>
-                        </select>
-                    </div>
-                    <div id="adminPdfListContainer" class="space-y-2.5">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- ADMIN TOOL 2: EDITABLE HINDI QUESTION & SOLUTION EDITOR -->
-            <div id="adminToolSection-qa" class="hidden space-y-4">
-                <div id="qaEditorCard" class="bg-white rounded-2xl p-4 sm:p-5 shadow-xs border-2 border-brandBlue-900/15 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <div>
-                            <span id="qaEditorBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brandBlue-100 text-brandBlue-900">नया हिंदी प्रश्न</span>
-                            <h3 id="qaEditorTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">हिंदी प्रश्न एवं चरणबद्ध हल जोड़ें / संपादित करें</h3>
-                        </div>
-                        <button id="cancelQaEditBtn" onclick="resetQaForm()" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                            रद्द करें
-                        </button>
-                    </div>
-
-                    <input type="hidden" id="editingQaId" value="">
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">अध्याय (Chapter) *</label>
-                            <select id="qaFormChapterSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white font-semibold"></select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">परीक्षा वर्ष (Exam Year)</label>
-                            <input type="text" id="qaFormYearInput" value="2026" placeholder="जैसे: 2026, 2025, 2027"
-                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">प्रश्न प्रकार (Type)</label>
-                            <select id="qaFormTypeSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white">
-                                <option value="बहुविकल्पीय (MCQ - 1 अंक)">बहुविकल्पीय (MCQ - 1 अंक)</option>
-                                <option value="अति लघु उत्तरीय (VSA - 1 अंक)">अति लघु उत्तरीय (VSA - 1 अंक)</option>
-                                <option value="लघु उत्तरीय (SA - 2 अंक)">लघु उत्तरीय (SA - 2 अंक)</option>
-                                <option value="दीर्घ उत्तरीय (LA - 3 से 5 अंक)">दीर्घ उत्तरीय (LA - 3 से 5 अंक)</option>
-                                <option value="प्रमेय / रचना (5 अंक)">प्रमेय / रचना (5 अंक)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">अंक (Marks)</label>
-                            <input type="number" id="qaFormMarksInput" value="2" min="1" max="10"
-                                   class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-slate-50 focus:bg-white">
-                        </div>
-                    </div>
-
-                    <!-- Quick Math Symbol Insertion Bar -->
-                    <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200 space-y-1.5">
-                        <span class="text-[11px] font-bold text-slate-600 block">गणितीय चिह्न शॉर्टकट (बॉक्स पर क्लिक करके चिह्न डालें):</span>
-                        <div class="flex flex-wrap gap-1.5">
-                            <button type="button" onclick="insertMathSymbol('√')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">√</button>
-                            <button type="button" onclick="insertMathSymbol('π')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">π</button>
-                            <button type="button" onclick="insertMathSymbol('θ')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">θ</button>
-                            <button type="button" onclick="insertMathSymbol('°')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">°</button>
-                            <button type="button" onclick="insertMathSymbol('²')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">x²</button>
-                            <button type="button" onclick="insertMathSymbol('³')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">x³</button>
-                            <button type="button" onclick="insertMathSymbol('∠')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">∠</button>
-                            <button type="button" onclick="insertMathSymbol('△')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">△</button>
-                            <button type="button" onclick="insertMathSymbol('∴')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">∴</button>
-                            <button type="button" onclick="insertMathSymbol('∵')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">∵</button>
-                            <button type="button" onclick="insertMathSymbol('≠')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">≠</button>
-                            <button type="button" onclick="insertMathSymbol('≤')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">≤</button>
-                            <button type="button" onclick="insertMathSymbol('≥')" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-xs font-bold hover:bg-brandBlue-50">≥</button>
-                            <button type="button" onclick="insertMathSymbol('$\\frac{a}{b}$')" class="px-2.5 py-1 bg-brandBlue-50 border border-brandBlue-200 text-brandBlue-900 rounded-lg text-xs font-mono font-semibold">भिन्न (a/b)</button>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">हिंदी प्रश्न (Question in Hindi) *</label>
-                        <textarea id="qaFormQuestionText" rows="3" onfocus="window.lastFocusedField = this"
-                                  placeholder="यहाँ कक्षा 10 का प्रश्न हिंदी में टाइप या PDF से कॉपी-पेस्ट करें..."
-                                  class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brandBlue-600"></textarea>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">चरणबद्ध हल / उत्तर (Step-by-Step Hindi Solution) *</label>
-                        <textarea id="qaFormSolutionText" rows="5" onfocus="window.lastFocusedField = this"
-                                  placeholder="यहाँ पूरा हल चरणबद्ध रूप से लिखें..."
-                                  class="w-full p-3 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600"></textarea>
-                    </div>
-
-                    <div class="flex justify-end">
-                        <button type="button" onclick="saveQaItem()"
-                                class="w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-extrabold bg-brandBlue-900 hover:bg-brandBlue-800 text-white shadow-md transition flex items-center justify-center gap-2">
-                            <span>💾</span> <span id="saveQaBtnText">प्रश्न एवं उत्तर सुरक्षित करें</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Manage Stored Editable Q&As -->
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-base font-extrabold text-slate-900">संग्रहीत संपादन योग्य प्रश्न-उत्तर सूची</h3>
-                        <select id="adminQaChapterFilter" onchange="renderAdminQaList()" class="px-3 py-1.5 text-xs font-bold border border-slate-300 rounded-xl bg-slate-50">
-                            <option value="ALL">सभी अध्याय (All Chapters)</option>
-                        </select>
-                    </div>
-                    <div id="adminQaListContainer" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- ADMIN TOOL 3: CHAPTER MANAGEMENT & FULL BACKUP -->
-            <div id="adminToolSection-chapters" class="hidden space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Add New Chapter -->
-                    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                        <h3 class="text-sm font-extrabold text-brandBlue-900">📚 नया अध्याय जोड़ें (Add Chapter)</h3>
-                        <input type="text" id="newChapterTitleHi" placeholder="हिंदी शीर्षक (जैसे: 25. विशेष अभ्यास सेट)"
-                               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                        <input type="text" id="newChapterTitleEn" placeholder="English Subtitle (Optional)"
-                               class="w-full px-3 py-2 text-xs border border-slate-200 bg-slate-50 rounded-xl">
-                        <button onclick="addNewChapter()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-brandBlue-900 text-white hover:bg-brandBlue-800">
-                            + नया अध्याय जोड़ें
-                        </button>
-                    </div>
-
-                    <!-- Backup & Restore -->
-                    <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-3">
-                        <h3 class="text-sm font-extrabold text-brandBlue-900">💾 डेटा बैकअप एवं रीस्टोर</h3>
-                        <p class="text-xs text-slate-600">
-                            अपने सभी अध्यायों, संपादित प्रश्न-उत्तरों और PDF लिंक का बैकअप फ़ाइल डाउनलोड करें या दूसरे फ़ोन/कंप्यूटर में लोड करें।
-                        </p>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="exportFullBackup()" class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-emerald-600 text-white hover:bg-emerald-700">
-                                ⬇️ बैकअप डाउनलोड (.json)
-                            </button>
-                            <label class="flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold bg-brandOrange-500 text-white hover:bg-brandOrange-600 text-center cursor-pointer">
-                                ⬆️ बैकअप लोड करें
-                                <input type="file" accept=".json" onchange="importFullBackup(event)" class="hidden">
-                            </label>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Rename / Delete Chapters List -->
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 space-y-2.5">
-                    <h3 class="text-sm font-extrabold text-slate-900">सभी 24+ अध्यायों की सूची (नाम बदलें या हटाएं)</h3>
-                    <div id="adminChaptersManageList" class="space-y-2 max-h-[450px] overflow-y-auto pr-1">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Bottom Fixed Mobile Navigation Bar -->
-    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] flex justify-around items-center py-1.5 px-2 no-print">
-        <button onclick="switchTab('chapters')" data-mobile-tab="chapters" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-brandBlue-900 font-bold">
-            <span class="text-lg leading-none">📚</span>
-            <span class="text-[10px] mt-1">अध्याय (Chapters)</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnInstallApp" class="bg-white text-[#e85d22] font-extrabold text-xs px-3.5 py-1.5 rounded-lg shadow active:scale-95 transition">
+          Install App
         </button>
-        <button onclick="switchTab('years')" data-mobile-tab="years" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
-            <span class="text-lg leading-none">📅</span>
-            <span class="text-[10px] mt-1">वर्षवार</span>
+        <button onclick="document.getElementById('installBanner').classList.add('hidden')" class="text-white/80 hover:text-white text-lg px-1">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="brand-gradient text-white shadow-lg sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-11 h-11 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-md shrink-0">
+          <img src="LOGO PRFECT.png" alt="eDU Brain Logo" class="w-full h-full object-contain"
+               onerror="this.outerHTML='<svg viewBox=\'0 0 64 64\' class=\'w-full h-full\'><path d=\'M30 8C15 8 6 20 6 34c0 12 8 22 18 22 6 0 9-5 7-11-2-5-7-8-5-12 2-3 9-1 14-1 4 0 5 4 5 8 0 3 3 4 4 1 2-5 3-11 2-17C49 14 40 8 30 8z\' fill=\'#1a3c8b\'/><circle cx=\'36\' cy=\'22\' r=\'5\' fill=\'#fff\'/><path d=\'M48 10c7 11 9 29-18 46 19-6 29-27 18-46z\' fill=\'#e85d22\'/></svg>'" />
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none">eDU Brain Education</h1>
+            <span class="bg-[#e85d22] text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase tracking-wider">ONLY MATHS</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-blue-100 mt-1">कक्षा 10 (WBBSE) गणित • अध्यायवार प्रश्न एवं उत्तर बैंक</p>
+        </div>
+      </div>
+
+      <!-- Font Controls & Hidden Admin Trigger -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-white/10 rounded-lg p-0.5 border border-white/15">
+          <button onclick="changeFont(-0.1)" class="px-2 py-1 text-xs font-bold hover:bg-white/20 rounded">A-</button>
+          <button onclick="resetFont()" class="px-2 py-1 text-xs font-bold hover:bg-white/20 rounded">A</button>
+          <button onclick="changeFont(0.1)" class="px-2 py-1 text-xs font-bold hover:bg-white/20 rounded">A+</button>
+        </div>
+
+        <!-- Admin Button: COMPLETELY HIDDEN FROM STUDENTS unless ?admin=1 is in URL -->
+        <button id="adminToggleBtn" onclick="openAdminModal()" class="hidden bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs px-3 py-2 rounded-lg shadow items-center gap-1.5 transition">
+          <span>🔒</span> <span id="adminBtnLabel">एडमिन</span>
         </button>
-        <button onclick="handleAdminNavClick()" data-mobile-tab="admin" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
-            <span class="text-lg leading-none">✏️</span>
-            <span class="text-[10px] mt-1">एडमिन एडिट</span>
+      </div>
+    </div>
+
+    <!-- Admin Control Bar (Only visible when unlocked via ?admin=1) -->
+    <div id="adminToolbar" class="hidden bg-slate-900 border-t border-slate-700 px-4 py-2.5">
+      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2 text-amber-400 font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Admin Studio Active</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openAddModal('pdf')" class="bg-[#e85d22] hover:bg-orange-600 text-white font-bold px-3 py-1.5 rounded-lg">+ PDF जोड़ें</button>
+          <button onclick="openAddModal('qa')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg">+ प्रश्न-उत्तर जोड़ें</button>
+          <button onclick="exportDataJSON()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1.5 rounded-lg">⬇ Export JSON</button>
+          <label class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+            ⬆ Import JSON
+            <input type="file" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+          </label>
+          <button onclick="changeAdminPin()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 font-semibold px-2.5 py-1.5 rounded-lg">PIN बदलें</button>
+          <button onclick="logoutAdmin()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold px-2.5 py-1.5 rounded-lg">Lock</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-[#0f2964]/90 border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+        <button onclick="switchTab('chapters')" id="tab-chapters" class="tab-btn bg-[#e85d22] text-white font-bold text-xs px-3.5 py-2 rounded-lg whitespace-nowrap">
+          📚 अध्यायवार प्रश्न एवं PDF (Chapters)
         </button>
-        <button onclick="switchTab('syllabus')" data-mobile-tab="syllabus" class="mobile-nav-btn flex flex-col items-center justify-center py-1 px-3 rounded-xl text-slate-500 font-medium">
-            <span class="text-lg leading-none">🎯</span>
-            <span class="text-[10px] mt-1">सिलेबस</span>
+        <button onclick="switchTab('years')" id="tab-years" class="tab-btn bg-white/10 text-blue-100 hover:bg-white/20 font-bold text-xs px-3.5 py-2 rounded-lg whitespace-nowrap">
+          📅 वर्षवार फ़िल्टर (2017–2026+)
         </button>
-    </nav>
-
-    <!-- PIN Authentication Modal -->
-    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <div class="text-center space-y-1.5">
-                <div class="w-12 h-12 rounded-2xl bg-brandBlue-50 text-brandBlue-900 flex items-center justify-center mx-auto text-2xl border border-brandBlue-200">
-                    🔐
-                </div>
-                <h3 class="text-lg font-extrabold text-slate-900">एडमिन लॉगिन (Teacher PIN)</h3>
-                <p class="text-xs text-slate-500">अध्यायवार PDF अपलोड करने या प्रश्न-उत्तर संपादित करने के लिए PIN दर्ज करें।</p>
-            </div>
-
-            <div class="space-y-2">
-                <input type="password" id="pinInput" inputmode="numeric" maxlength="8" placeholder="PIN दर्ज करें"
-                       onkeydown="if(event.key==='Enter') verifyPin()"
-                       class="w-full text-center tracking-[0.4em] text-xl font-extrabold py-3 px-4 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-brandBlue-600">
-                <p id="pinErrorMsg" class="hidden text-xs text-center font-semibold text-rose-600">गलत PIN! कृपया पुनः प्रयास करें।</p>
-                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-center">
-                    <p class="text-[11px] text-amber-900">
-                        <span class="font-bold">डिफ़ॉल्ट PIN:</span> <span class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-300">1234</span> (अंदर जाकर आप इसे बदल सकते हैं)
-                    </p>
-                </div>
-            </div>
-
-            <div class="flex gap-2 pt-1">
-                <button onclick="closePinModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">
-                    रद्द करें
-                </button>
-                <button onclick="verifyPin()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-brandBlue-900 hover:bg-brandBlue-800 text-white shadow-md">
-                    अनलॉक करें
-                </button>
-            </div>
-        </div>
+        <button onclick="switchTab('blueprint')" id="tab-blueprint" class="tab-btn bg-white/10 text-blue-100 hover:bg-white/20 font-bold text-xs px-3.5 py-2 rounded-lg whitespace-nowrap">
+          🎯 WBBSE अंक विभाजन
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- Change PIN Modal -->
-    <div id="changePinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900">नया एडमिन PIN सेट करें</h3>
-            <input type="password" id="newPinInput" inputmode="numeric" maxlength="8" placeholder="नया PIN (कम से कम 4 अंक)"
-                   class="w-full text-center tracking-[0.3em] text-lg font-bold py-2.5 px-4 border border-slate-300 rounded-xl">
-            <div class="flex gap-2">
-                <button onclick="document.getElementById('changePinModal').classList.add('hidden')" class="flex-1 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">रद्द करें</button>
-                <button onclick="saveNewPin()" class="flex-1 py-2 rounded-xl text-sm font-bold bg-brandOrange-500 text-white">सुरक्षित करें</button>
-            </div>
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+
+    <!-- VIEW 1: CHAPTER LIST -->
+    <section id="view-chapters">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold text-[#e85d22] uppercase tracking-wider">WBBSE कक्षा 10 • गणित प्रकाश (GANIT PRAKASH)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">अध्याय चुनें (Select Chapter)</h2>
         </div>
-    </div>
+        <button id="quickAddBtn" onclick="openAddModal('pdf')" class="hidden bg-[#1a3c8b] hover:bg-[#0f2964] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow">
+          + PDF / प्रश्न जोड़ें
+        </button>
+      </div>
 
-    <!-- Rename Chapter Modal -->
-    <div id="renameChapterModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900">अध्याय का नाम संपादित करें</h3>
-            <input type="hidden" id="renameChapterId">
-            <div class="space-y-2.5">
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">हिंदी शीर्षक</label>
-                    <input type="text" id="renameChapterTitleHi" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1">English Subtitle</label>
-                    <input type="text" id="renameChapterTitleEn" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl">
-                </div>
-            </div>
-            <div class="flex gap-2">
-                <button onclick="document.getElementById('renameChapterModal').classList.add('hidden')" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">रद्द करें</button>
-                <button onclick="saveRenamedChapter()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-brandBlue-900 text-white">अपडेट करें</button>
-            </div>
+      <!-- Search Box -->
+      <div class="relative mb-5">
+        <input type="text" id="chapterSearch" oninput="renderChapters()" placeholder="🔍 अध्याय का नाम खोजें (जैसे: द्विघात समीकरण, सरल ब्याज, वृत्त, त्रिकोणमिति, बेलन...)"
+               class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1a3c8b]" />
+      </div>
+
+      <div id="chaptersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- VIEW 2: CHAPTER DETAIL (PDFs & Q&A) -->
+    <section id="view-chapter-detail" class="hidden">
+      <button onclick="goHome()" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#1a3c8b] bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-lg mb-4">
+        ← सभी अध्यायों पर वापस जाएं
+      </button>
+
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span id="detailChapNum" class="text-xs font-extrabold text-[#e85d22]">अध्याय 1</span>
+          <h2 id="detailChapTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">अध्याय का नाम</h2>
+          <p id="detailChapEng" class="text-xs text-slate-500">Chapter English Title</p>
         </div>
-    </div>
+        <div id="detailAdminActions" class="hidden flex items-center gap-2">
+          <button onclick="openAddModal('pdf', currentChapterId)" class="bg-[#e85d22] text-white text-xs font-bold px-3 py-2 rounded-lg shadow">+ इस अध्याय में PDF डालें</button>
+          <button onclick="openAddModal('qa', currentChapterId)" class="bg-[#1a3c8b] text-white text-xs font-bold px-3 py-2 rounded-lg shadow">+ प्रश्न लिखें</button>
+        </div>
+      </div>
 
-    <!-- Custom Confirm Modal -->
-    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-            <h3 id="confirmModalTitle" class="text-lg font-extrabold text-slate-900">पुष्टि करें</h3>
-            <p id="confirmModalMessage" class="text-sm text-slate-600">क्या आप वाकई यह कार्रवाई करना चाहते हैं?</p>
-            <div class="flex gap-2 pt-1">
-                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700">नहीं</button>
-                <button id="confirmModalYesBtn" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white">हाँ, हटाएं</button>
+      <!-- Chapter PDFs List -->
+      <div class="mb-6">
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+          📄 अध्याय के PDF नोट्स एवं प्रश्न-पत्र (PDF Question Bank)
+        </h3>
+        <div id="chapterPdfList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Chapter Editable Hindi Q&A List -->
+      <div>
+        <h3 class="text-sm font-extrabold text-slate-800 mb-3 flex items-center gap-2">
+          ✍️ महत्वपूर्ण प्रश्न एवं हल (Editable Hindi Q&A)
+        </h3>
+        <div id="chapterQaList" class="space-y-3.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: YEAR-WISE FILTER -->
+    <section id="view-years" class="hidden">
+      <div class="mb-4">
+        <h2 class="text-xl font-extrabold text-slate-900">वर्षवार प्रश्न एवं PDF (2017 – 2026+)</h2>
+        <p class="text-xs text-slate-500 mt-0.5">किसी भी परीक्षा वर्ष को चुनें और उस वर्ष के प्रश्न देखें</p>
+      </div>
+      <div id="yearChips" class="flex flex-wrap gap-2 mb-5"></div>
+      <div id="yearResults" class="space-y-3.5"></div>
+    </section>
+
+    <!-- VIEW 4: WBBSE BLUEPRINT -->
+    <section id="view-blueprint" class="hidden">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+        <h2 class="text-lg font-extrabold text-[#1a3c8b] mb-1">WBBSE कक्षा 10 गणित अंक विभाजन (90 Marks Written)</h2>
+        <p class="text-xs text-slate-500 mb-4">माध्यमिक परीक्षा प्रश्न पत्र पैटर्न एवं अध्यायवार वेटेज</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-800 border-b">
+                <th class="p-3 font-extrabold">इकाई (Unit)</th>
+                <th class="p-3 font-extrabold">अंक (Marks)</th>
+                <th class="p-3 font-extrabold">प्रश्न प्रकार</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y">
+              <tr><td class="p-3 font-semibold">1. अंकगणित (Arithmetic)</td><td class="p-3 font-bold text-[#e85d22]">12</td><td class="p-3">MCQ (1), VSA (1), SA (2), LA (5)</td></tr>
+              <tr><td class="p-3 font-semibold">2. बीजगणित (Algebra)</td><td class="p-3 font-bold text-[#e85d22]">19</td><td class="p-3">MCQ (1), VSA (1), SA (2), LA (3+3+3)</td></tr>
+              <tr><td class="p-3 font-semibold">3. ज्यामिति (Geometry)</td><td class="p-3 font-bold text-[#e85d22]">18</td><td class="p-3">MCQ (1), VSA (1), SA (2), प्रमेय (5), निर्मेय (5), उपप्रमेय (3)</td></tr>
+              <tr><td class="p-3 font-semibold">4. त्रिकोणमिति (Trigonometry)</td><td class="p-3 font-bold text-[#e85d22]">18</td><td class="p-3">MCQ (1), VSA (1), SA (2), LA (3+3), ऊँचाई और दूरी (5)</td></tr>
+              <tr><td class="p-3 font-semibold">5. क्षेत्रमिति (Mensuration)</td><td class="p-3 font-bold text-[#e85d22]">13</td><td class="p-3">MCQ (1), VSA (1), SA (2), LA (4+4)</td></tr>
+              <tr><td class="p-3 font-semibold">6. सांख्यिकी (Statistics)</td><td class="p-3 font-bold text-[#e85d22]">10</td><td class="p-3">MCQ (1), VSA (1), SA (2), LA (4+4)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- INLINE PDF READER MODAL -->
+  <div id="pdfViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex flex-col">
+    <div class="bg-[#0f2964] text-white px-4 py-3 flex items-center justify-between gap-2">
+      <div class="truncate">
+        <p id="viewerPdfTitle" class="font-bold text-sm truncate">PDF Document</p>
+        <p class="text-[11px] text-blue-200">eDU Brain Education • Class 10 Maths</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <a id="viewerExternalLink" href="#" target="_blank" rel="noopener" class="bg-[#e85d22] text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+          ↗ Full Screen
+        </a>
+        <button onclick="closePdfViewer()" class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg">
+          ✕ बंद करें
+        </button>
+      </div>
+    </div>
+    <iframe id="pdfFrame" src="" class="flex-1 w-full bg-white border-0"></iframe>
+  </div>
+
+  <!-- ADMIN PIN MODAL -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl">
+      <h3 class="text-lg font-extrabold text-slate-900">🔒 Teacher / Admin Login</h3>
+      <p class="text-xs text-slate-500 mt-1">PDF और प्रश्न-उत्तर जोड़ने या एडिट करने के लिए 4-अंकों का PIN दर्ज करें।</p>
+      <input type="password" id="pinInput" maxlength="6" placeholder="PIN दर्ज करें (Default: 1234)"
+             class="w-full mt-4 border border-slate-300 rounded-xl px-4 py-3 text-center text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-[#1a3c8b]" />
+      <p id="pinError" class="hidden text-xs text-rose-600 font-bold mt-2">❌ गलत PIN! कृपया पुनः प्रयास करें।</p>
+      <div class="flex gap-2 mt-4">
+        <button onclick="closeAdminModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-3 rounded-xl">रद्द करें</button>
+        <button onclick="verifyAdminPin()" class="flex-1 bg-[#1a3c8b] hover:bg-[#0f2964] text-white font-bold text-xs py-3 rounded-xl">Unlock करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PDF & Q&A MODAL -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 id="editorModalTitle" class="text-base font-extrabold text-slate-900">+ नया PDF / प्रश्न जोड़ें</h3>
+        <button onclick="closeEditorModal()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Mode Switcher -->
+      <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-xl mb-4">
+        <button id="modePdfBtn" onclick="setEditorMode('pdf')" class="py-2 rounded-lg text-xs font-extrabold bg-white text-[#1a3c8b] shadow">📄 PDF जोड़ें</button>
+        <button id="modeQaBtn" onclick="setEditorMode('qa')" class="py-2 rounded-lg text-xs font-extrabold text-slate-600">✍️ प्रश्न-उत्तर लिखें</button>
+      </div>
+
+      <input type="hidden" id="editItemId" />
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">अध्याय चुनें (Chapter)</label>
+          <select id="formChapter" class="w-full border border-slate-300 rounded-xl p-2.5 font-semibold"></select>
+        </div>
+
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">परीक्षा वर्ष (Exam Year)</label>
+          <input type="text" id="formYear" value="2017-2026" placeholder="जैसे: 2025, 2026, 2027 या 2017-2026"
+                 class="w-full border border-slate-300 rounded-xl p-2.5 font-semibold" />
+        </div>
+
+        <!-- PDF FIELDS -->
+        <div id="pdfFields" class="space-y-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">PDF का शीर्षक (Title in Hindi)</label>
+            <input type="text" id="formPdfTitle" placeholder="जैसे: पिछले 10 वर्षों के प्रश्न एवं संपूर्ण हल (Hindi)"
+                   class="w-full border border-slate-300 rounded-xl p-2.5" />
+          </div>
+
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">PDF अपलोड माध्यम (Source Type)</label>
+            <select id="formPdfSourceType" onchange="togglePdfSourceInput()" class="w-full border border-slate-300 rounded-xl p-2.5 font-semibold">
+              <option value="link">🌐 Google Drive / Web PDF Link (सभी छात्रों के लिए सर्वश्रेष्ठ)</option>
+              <option value="local">📁 कंप्यूटर/फ़ोन से PDF फाइल चुनें (Offline Storage)</option>
+            </select>
+          </div>
+
+          <div id="pdfLinkBox">
+            <label class="font-bold text-slate-700 block mb-1">Google Drive या Web PDF लिंक पेस्ट करें</label>
+            <input type="url" id="formPdfUrl" placeholder="https://drive.google.com/file/d/..."
+                   class="w-full border border-slate-300 rounded-xl p-2.5" />
+            <p class="text-[11px] text-slate-500 mt-1">नोट: Google Drive में फाइल को "Anyone with the link" अवश्य करें।</p>
+          </div>
+
+          <div id="pdfLocalBox" class="hidden">
+            <label class="font-bold text-slate-700 block mb-1">PDF फाइल चुनें (.pdf)</label>
+            <input type="file" id="formPdfFile" accept="application/pdf" class="w-full border border-slate-300 rounded-xl p-2" />
+          </div>
+        </div>
+
+        <!-- Q&A FIELDS -->
+        <div id="qaFields" class="hidden space-y-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">अंक (Marks)</label>
+            <select id="formMarks" class="w-full border border-slate-300 rounded-xl p-2.5 font-semibold">
+              <option value="1">1 अंक (MCQ / VSA)</option>
+              <option value="2">2 अंक (SA)</option>
+              <option value="3" selected>3 अंक (LA)</option>
+              <option value="4">4 अंक (LA)</option>
+              <option value="5">5 अंक (प्रमेय / निर्मेय / दीर्घ उत्तरीय)</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">प्रश्न (Question in Hindi)</label>
+            <textarea id="formQuestion" rows="3" placeholder="यहाँ हिंदी में प्रश्न लिखें (गणित के सूत्र के लिए $x^2 + 5x + 6 = 0$ लिख सकते हैं)"
+                      class="w-full border border-slate-300 rounded-xl p-2.5"></textarea>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">चरणबद्ध हल (Step-by-Step Solution in Hindi)</label>
+            <textarea id="formAnswer" rows="4" placeholder="यहाँ पूरा हल लिखें..."
+                      class="w-full border border-slate-300 rounded-xl p-2.5"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2 mt-5">
+        <button onclick="closeEditorModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs py-3 rounded-xl">रद्द करें</button>
+        <button onclick="saveEditorItem()" class="flex-1 bg-[#e85d22] hover:bg-orange-600 text-white font-bold text-xs py-3 rounded-xl shadow">💾 Save करें</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-center py-4 px-4 text-xs mt-10">
+    <p class="font-bold text-white">eDU Brain Education • Titagarh</p>
+    <p class="mt-0.5">कक्षा 10 (WBBSE) गणित अध्ययन पोर्टल • सर्वाधिकार सुरक्षित</p>
+  </footer>
+
+  <script>
+    // 1. ALL 24 WBBSE CLASS 10 GANIT PRAKASH CHAPTERS
+    const WBBSE_CHAPTERS = [
+      { id: 1, hi: "एकचर वाले द्विघात समीकरण", en: "Quadratic Equations with One Variable" },
+      { id: 2, hi: "सरल ब्याज", en: "Simple Interest" },
+      { id: 3, hi: "वृत्त संबंधी प्रमेय", en: "Theorems Related to Circle" },
+      { id: 4, hi: "आयताकार समानांतर षट्फलक या घनाभ", en: "Rectangular Parallelopiped or Cuboid" },
+      { id: 5, hi: "अनुपात एवं समानुपात", en: "Ratio and Proportion" },
+      { id: 6, hi: "चक्रवृद्धि ब्याज एवं समान वृद्धि या ह्रास दर", en: "Compound Interest & Uniform Rate of Increase/Decrease" },
+      { id: 7, hi: "वृत्तस्थ कोण संबंधी प्रमेय", en: "Theorems Related to Angles in a Circle" },
+      { id: 8, hi: "लंब वृत्ताकार बेलन", en: "Right Circular Cylinder" },
+      { id: 9, hi: "द्विघात करणी", en: "Quadratic Surd" },
+      { id: 10, hi: "वृत्तस्थ चतुर्भुज संबंधी प्रमेय", en: "Theorems Related to Cyclic Quadrilateral" },
+      { id: 11, hi: "निर्मेय: त्रिभुज के परिवृत्त एवं अंतःवृत्त की रचना", en: "Construction: Circumcircle & Incircle of a Triangle" },
+      { id: 12, hi: "गोलक (गोला)", en: "Sphere" },
+      { id: 13, hi: "भेद (विचरण)", en: "Variation" },
+      { id: 14, hi: "साझा व्यापार", en: "Partnership Business" },
+      { id: 15, hi: "वृत्त की स्पर्शक संबंधी प्रमेय", en: "Theorems Related to Tangent to a Circle" },
+      { id: 16, hi: "लंब वृत्ताकार शंकु", en: "Right Circular Cone" },
+      { id: 17, hi: "निर्मेय: वृत्त की स्पर्शक की रचना", en: "Construction: Tangent to a Circle" },
+      { id: 18, hi: "समरूपता", en: "Similarity" },
+      { id: 19, hi: "विभिन्न ठोस वस्तुओं से संबंधित वास्तविक समस्याएं", en: "Real Life Problems Related to Different Solid Objects" },
+      { id: 20, hi: "त्रिकोणमिति: कोण मापने की अवधारणा", en: "Trigonometry: Concept of Measurement of Angle" },
+      { id: 21, hi: "निर्मेय: ज्यामितीय विधि से वर्गमूल एवं मध्यानुपाती", en: "Construction: Determination of Mean Proportional" },
+      { id: 22, hi: "पाइथागोरस प्रमेय", en: "Pythagoras Theorem" },
+      { id: 23, hi: "त्रिकोणमितीय अनुपात एवं त्रिकोणमितीय सर्वसमिकाएं", en: "Trigonometric Ratios and Trigonometric Identities" },
+      { id: 24, hi: "त्रिकोणमितीय अनुपातों के अनुप्रयोग: ऊँचाई और दूरी", en: "Applications of Trigonometric Ratios: Height and Distance" },
+      { id: 25, hi: "सांख्यिकी: माध्य, माध्यिका, ओजाइव, बहुलक", en: "Statistics: Mean, Median, Ogive, Mode" }
+    ];
+
+    // Default Starter Sample Questions
+    const DEFAULT_DATA = {
+      pdfs: [],
+      qas: [
+        {
+          id: "sample-1",
+          chapterId: 1,
+          year: "2024",
+          marks: "3",
+          question: "द्विघात समीकरण $ax^2 + bx + c = 0$ ($a \\neq 0$) के दोनों मूल समान होने की शर्त लिखें तथा समीकरण $2x^2 - 7x + 3 = 0$ के मूल ज्ञात करें।",
+          answer: "समान मूल होने की शर्त: विविक्तकर $D = b^2 - 4ac = 0$ होना चाहिए।\n\nदिया गया समीकरण: $2x^2 - 7x + 3 = 0$\n$\\Rightarrow 2x^2 - 6x - x + 3 = 0$\n$\\Rightarrow 2x(x - 3) - 1(x - 3) = 0$\n$\\Rightarrow (x - 3)(2x - 1) = 0$\nअतः $x = 3$ या $x = \\frac{1}{2}$।"
+        },
+        {
+          id: "sample-2",
+          chapterId: 2,
+          year: "2023",
+          marks: "5",
+          question: "वार्षिक $5\\%$ सरल ब्याज की दर से कितने वर्षों में किसी धनराशि का ब्याज मूलधन का $\\frac{2}{5}$ भाग हो जाएगा?",
+          answer: "माना मूलधन $= P$ रुपये,\nतब सरल ब्याज $(I) = \\frac{2P}{5}$ रुपये,\nब्याज दर $(r) = 5\\%$, समय $(t) = ?$\n\nसूत्र से: $I = \\frac{P \\cdot r \\cdot t}{100}$\n$\\Rightarrow \\frac{2P}{5} = \\frac{P \\times 5 \\times t}{100}$\n$\\Rightarrow t = \\frac{2 \\times 100}{5 \\times 5} = 8$ वर्ष।"
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "edubrain_wbbse_maths10_v2";
+    const PIN_KEY = "edubrain_wbbse_admin_pin";
+    let appData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULT_DATA;
+    let isAdmin = false;
+    let currentChapterId = 1;
+    let editorMode = "pdf";
+    let fontScale = 1;
+
+    // CHECK URL FOR SECRET ADMIN ACCESS (?admin=1)
+    const urlParams = new URLSearchParams(window.location.search);
+    const hasAdminAccess = urlParams.get("admin") === "1";
+
+    // IndexedDB for Local Offline PDFs
+    let db;
+    const dbReq = indexedDB.open("EduBrainMathsPDFs", 1);
+    dbReq.onupgradeneeded = (e) => {
+      db = e.target.result;
+      if (!db.objectStoreNames.contains("pdfs")) {
+        db.createObjectStore("pdfs", { keyPath: "id" });
+      }
+    };
+    dbReq.onsuccess = (e) => { db = e.target.result; };
+
+    function saveLocalPdfBlob(id, file) {
+      return new Promise((resolve, reject) => {
+        if (!db) return reject("DB not ready");
+        const tx = db.transaction("pdfs", "readwrite");
+        tx.objectStore("pdfs").put({ id, blob: file });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject();
+      });
+    }
+
+    function getLocalPdfBlob(id) {
+      return new Promise((resolve) => {
+        if (!db) return resolve(null);
+        const tx = db.transaction("pdfs", "readonly");
+        const req = tx.objectStore("pdfs").get(id);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    // INIT
+    window.addEventListener("DOMContentLoaded", () => {
+      if (hasAdminAccess) {
+        document.getElementById("adminToggleBtn").classList.remove("hidden");
+        document.getElementById("adminToggleBtn").classList.add("inline-flex");
+      }
+      populateChapterDropdown();
+      renderChapters();
+      renderYearChips();
+      registerServiceWorker();
+    });
+
+    function registerServiceWorker() {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+    }
+
+    // PWA INSTALL PROMPT
+    let deferredPrompt;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBanner").classList.remove("hidden");
+    });
+
+    document.getElementById("btnInstallApp").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        document.getElementById("installBanner").classList.add("hidden");
+      }
+      deferredPrompt = null;
+    });
+
+    // FONT SCALING
+    function changeFont(delta) {
+      fontScale = Math.min(1.4, Math.max(0.85, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    }
+    function resetFont() {
+      fontScale = 1;
+      document.documentElement.style.setProperty("--font-scale", 1);
+    }
+
+    // NAVIGATION
+    function switchTab(tab) {
+      ["chapters", "chapter-detail", "years", "blueprint"].forEach((v) => {
+        document.getElementById("view-" + v).classList.add("hidden");
+      });
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.remove("bg-[#e85d22]", "text-white");
+        b.classList.add("bg-white/10", "text-blue-100");
+      });
+      document.getElementById("view-" + tab).classList.remove("hidden");
+      const activeBtn = document.getElementById("tab-" + tab);
+      if (activeBtn) {
+        activeBtn.classList.remove("bg-white/10", "text-blue-100");
+        activeBtn.classList.add("bg-[#e85d22]", "text-white");
+      }
+    }
+
+    function goHome() {
+      switchTab("chapters");
+      renderChapters();
+    }
+
+    // RENDER CHAPTERS
+    function renderChapters() {
+      const query = document.getElementById("chapterSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("chaptersGrid");
+      grid.innerHTML = "";
+
+      WBBSE_CHAPTERS.filter(
+        (c) => c.hi.toLowerCase().includes(query) || c.en.toLowerCase().includes(query) || String(c.id) === query
+      ).forEach((chap) => {
+        const pdfCount = appData.pdfs.filter((p) => Number(p.chapterId) === chap.id).length;
+        const qaCount = appData.qas.filter((q) => Number(q.chapterId) === chap.id).length;
+
+        const card = document.createElement("div");
+        card.onclick = () => openChapter(chap.id);
+        card.className = "bg-white hover:border-[#1a3c8b] border border-slate-200 rounded-2xl p-4 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between";
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-[#1a3c8b] text-white font-extrabold text-xs flex items-center justify-center shrink-0">${chap.id}</span>
+            <div>
+              <h3 class="font-extrabold text-slate-900 dynamic-title leading-snug">${chap.hi}</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">${chap.en}</p>
             </div>
-        </div>
-    </div>
+          </div>
+          <div class="flex items-center justify-between mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold">
+            <div class="flex items-center gap-2">
+              <span class="bg-orange-50 text-[#e85d22] px-2 py-0.5 rounded-md">📄 ${pdfCount} PDF</span>
+              <span class="bg-blue-50 text-[#1a3c8b] px-2 py-0.5 rounded-md">✍️ ${qaCount} प्रश्न</span>
+            </div>
+            <span class="text-[#1a3c8b]">खोलें →</span>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
 
-    <!-- Toast Notification Banner -->
-    <div id="toastBanner" class="fixed top-20 right-4 z-50 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none no-print">
-        <div class="bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
-            <span id="toastIcon">✅</span>
-            <span id="toastMessage">सफलतापूर्वक सुरक्षित किया गया!</span>
-        </div>
-    </div>
+    // OPEN CHAPTER DETAIL
+    function openChapter(chapId) {
+      currentChapterId = Number(chapId);
+      const chap = WBBSE_CHAPTERS.find((c) => c.id === currentChapterId);
+      document.getElementById("detailChapNum").textContent = `अध्याय ${chap.id}`;
+      document.getElementById("detailChapTitle").textContent = chap.hi;
+      document.getElementById("detailChapEng").textContent = chap.en;
 
-    <!-- Application Logic with IndexedDB PDF Storage + LocalStorage -->
-    <script>
-        // ==========================================
-        // 1. ALL 24 WBBSE CLASS 10 GANIT PRAKASH CHAPTERS IN HINDI
-        // ==========================================
-        const DEFAULT_CHAPTERS = [
-            { id: "ch-1", num: 1, titleHi: "एकचर वाले द्विघात समीकरण", titleEn: "Quadratic Equations with One Variable" },
-            { id: "ch-2", num: 2, titleHi: "सरल ब्याज", titleEn: "Simple Interest" },
-            { id: "ch-3", num: 3, titleHi: "वृत्त संबंधी प्रमेय", titleEn: "Theorems Related to Circle" },
-            { id: "ch-4", num: 4, titleHi: "आयताकार समानांतर षट्फलक या घनाभ", titleEn: "Rectangular Parallelopiped or Cuboid" },
-            { id: "ch-5", num: 5, titleHi: "अनुपात एवं समानुपात", titleEn: "Ratio and Proportion" },
-            { id: "ch-6", num: 6, titleHi: "चक्रवृद्धि ब्याज एवं समान वृद्धि या ह्रास दर", titleEn: "Compound Interest & Uniform Rate of Increase/Decrease" },
-            { id: "ch-7", num: 7, titleHi: "वृत्तस्थ कोण संबंधी प्रमेय", titleEn: "Theorems Related to Angles in a Circle" },
-            { id: "ch-8", num: 8, titleHi: "लंब वृत्ताकार बेलन", titleEn: "Right Circular Cylinder" },
-            { id: "ch-9", num: 9, titleHi: "द्विघात करणी", titleEn: "Quadratic Surds" },
-            { id: "ch-10", num: 10, titleHi: "चक्रीय चतुर्भुज संबंधी प्रमेय", titleEn: "Theorems Related to Cyclic Quadrilateral" },
-            { id: "ch-11", num: 11, titleHi: "ज्यामितीय रचना (परिगत एवं अंतःवृत्त)", titleEn: "Construction: Circumcircle & Incircle" },
-            { id: "ch-12", num: 12, titleHi: "गोलक", titleEn: "Sphere" },
-            { id: "ch-13", num: 13, titleHi: "भेद / विचरण", titleEn: "Variation" },
-            { id: "ch-14", num: 14, titleHi: "साझेदारी व्यवसाय", titleEn: "Partnership Business" },
-            { id: "ch-15", num: 15, titleHi: "वृत्त की स्पर्शक संबंधी प्रमेय", titleEn: "Theorems Related to Tangent to a Circle" },
-            { id: "ch-16", num: 16, titleHi: "लंब वृत्ताकार शंकु", titleEn: "Right Circular Cone" },
-            { id: "ch-17", num: 17, titleHi: "रचना (वृत्त की स्पर्शक खींचना)", titleEn: "Construction: Tangent to a Circle" },
-            { id: "ch-18", num: 18, titleHi: "समरूपता", titleEn: "Similarity" },
-            { id: "ch-19", num: 19, titleHi: "विविध ठोस वस्तुएँ", titleEn: "Various Solid Objects" },
-            { id: "ch-20", num: 20, titleHi: "त्रिकोणमिति: कोण मापन की धारणा", titleEn: "Trigonometry: Measurement of Angle" },
-            { id: "ch-21", num: 21, titleHi: "त्रिकोणमितीय अनुपात एवं सर्वसमिकाएँ", titleEn: "Trigonometric Ratios & Identities" },
-            { id: "ch-22", num: 22, titleHi: "त्रिकोणमितीय अनुपातों के मान एवं पूरक कोण", titleEn: "Values of Trig Ratios & Complementary Angles" },
-            { id: "ch-23", num: 23, titleHi: "ऊँचाई और दूरी", titleEn: "Height and Distance" },
-            { id: "ch-24", num: 24, titleHi: "सांख्यिकी: माध्य, माध्यिका, ओजाइव, बहुलक", titleEn: "Statistics: Mean, Median, Ogive, Mode" }
-        ];
+      switchTab("chapter-detail");
+      renderChapterContent();
+    }
 
-        // Sample Hindi WBBSE Class 10 Questions so the app looks immediately rich
-        const DEFAULT_QUESTIONS = [
-            {
-                id: "qa-sample-1",
-                chapterId: "ch-1",
-                year: "2025",
-                type: "लघु उत्तरीय (SA - 2 अंक)",
-                marks: 2,
-                question: "यदि द्विघात समीकरण $2x^2 + kx + 8 = 0$ के दोनों मूल वास्तविक और समान हों, तो $k$ का धनात्मक मान ज्ञात करें।",
-                solution: "**चरणबद्ध हल:**\nदिए गए समीकरण $2x^2 + kx + 8 = 0$ की तुलना मानक द्विघात समीकरण $ax^2 + bx + c = 0$ से करने पर:\n$a = 2$, $b = k$, तथा $c = 8$\n\nचूँकि समीकरण के मूल वास्तविक और समान हैं, इसलिए विविक्तकर $(D) = b^2 - 4ac = 0$ होगा।\n$$k^2 - 4(2)(8) = 0$$\n$$\\Rightarrow k^2 - 64 = 0$$\n$$\\Rightarrow k^2 = 64 \\Rightarrow k = \\pm 8$$\n\nअतः **$k$ का धनात्मक मान $= 8$** है।"
-            },
-            {
-                id: "qa-sample-2",
-                chapterId: "ch-1",
-                year: "2024",
-                type: "दीर्घ उत्तरीय (LA - 3 से 5 अंक)",
-                marks: 3,
-                question: "हल करें: $\\frac{x}{x+1} + \\frac{x+1}{x} = 2\\frac{1}{12}$ ($x \\neq 0, -1$)",
-                solution: "**चरणबद्ध हल:**\nमाना $\\frac{x}{x+1} = a$, तब समीकरण होगा:\n$$a + \\frac{1}{a} = \\frac{25}{12}$$\n$$\\Rightarrow \\frac{a^2 + 1}{a} = \\frac{25}{12} \\Rightarrow 12a^2 - 25a + 12 = 0$$\n$$\\Rightarrow (3a - 4)(4a - 3) = 0 \\Rightarrow a = \\frac{4}{3} \\text{ या } a = \\frac{3}{4}$$\n\n- **स्थिति 1:** $\\frac{x}{x+1} = \\frac{4}{3} \\Rightarrow 4x + 4 = 3x \\Rightarrow \\mathbf{x = -4}$\n- **स्थिति 2:** $\\frac{x}{x+1} = \\frac{3}{4} \\Rightarrow 4x = 3x + 3 \\Rightarrow \\mathbf{x = 3}$\n\nअभीष्ट हल: **$x = 3, -4$**"
-            },
-            {
-                id: "qa-sample-3",
-                chapterId: "ch-2",
-                year: "2026",
-                type: "बहुविकल्पीय (MCQ - 1 अंक)",
-                marks: 1,
-                question: "किसी मूलधन का 5 वर्षों का सरल ब्याज मूलधन का $\\frac{1}{4}$ भाग हो, तो वार्षिक सरल ब्याज की दर होगी:\n(a) $4\\%$   (b) $5\\%$   (c) $6\\%$   (d) $8\\%$",
-                solution: "**सही विकल्प: (b) $5\\%$**\n\n**हल:**\nमाना मूलधन $= P$ तथा वार्षिक ब्याज दर $= r\\%$\nसमय $(t) = 5$ वर्ष, सरल ब्याज $(I) = \\frac{P}{4}$\nसूत्र $I = \\frac{P \\times r \\times t}{100}$ से:\n$$\\frac{P}{4} = \\frac{P \\times r \\times 5}{100} \\Rightarrow r = \\frac{100}{20} = \\mathbf{5\\%}$$"
-            },
-            {
-                id: "qa-sample-4",
-                chapterId: "ch-23",
-                year: "2025",
-                type: "दीर्घ उत्तरीय (LA - 3 से 5 अंक)",
-                marks: 5,
-                question: "$15\\text{ मीटर}$ ऊँचे एक मकान की छत से देखने पर एक लैंप पोस्ट के शीर्ष तथा पाद के उन्नयन और अवनमन कोण क्रमशः $30^\\circ$ और $60^\\circ$ हैं। लैंप पोस्ट की ऊँचाई ज्ञात करें।",
-                solution: "**चरणबद्ध हल:**\nमाना मकान की ऊँचाई $AB = 15\\text{ मीटर}$ तथा लैंप पोस्ट की ऊँचाई $CD$ है।\n$AE \\perp CD$ खींचा, जिससे $ED = AB = 15\\text{ मीटर}$ तथा $AE = BD$।\n\n1. समकोण $\\triangle ABD$ में:\n$$\\tan 60^\\circ = \\frac{AB}{BD} \\Rightarrow \\sqrt{3} = \\frac{15}{BD} \\Rightarrow BD = \\frac{15}{\\sqrt{3}} = 5\\sqrt{3}\\text{ मीटर}$$\nअतः $AE = 5\\sqrt{3}\\text{ मीटर}$।\n\n2. समकोण $\\triangle AEC$ में:\n$$\\tan 30^\\circ = \\frac{CE}{AE} \\Rightarrow \\frac{1}{\\sqrt{3}} = \\frac{CE}{5\\sqrt{3}} \\Rightarrow CE = 5\\text{ मीटर}$$\n\nइसलिए लैंप पोस्ट की कुल ऊँचाई $CD = CE + ED = 5 + 15 = \\mathbf{20\\text{ मीटर}}$।"
-            }
-        ];
+    function renderChapterContent() {
+      const pdfList = document.getElementById("chapterPdfList");
+      const qaList = document.getElementById("chapterQaList");
 
-        // ==========================================
-        // 2. INDEXEDDB FOR LARGE PDF FILES + LOCALSTORAGE
-        // ==========================================
-        const STORAGE_KEY = "edubrain_hindi_wbbse_v1";
-        const PIN_KEY = "edubrain_hindi_admin_pin_v1";
-        const IDB_NAME = "EduBrainHindiPdfDB";
-        const IDB_STORE = "pdfBlobs";
+      const chapPdfs = appData.pdfs.filter((p) => Number(p.chapterId) === currentChapterId);
+      const chapQas = appData.qas.filter((q) => Number(q.chapterId) === currentChapterId);
 
-        let idbInstance = null;
-        let activeBlobUrls = {};
+      // Render PDFs
+      if (chapPdfs.length === 0) {
+        pdfList.innerHTML = `<div class="col-span-full bg-white border border-dashed border-slate-300 rounded-xl p-5 text-center text-xs text-slate-500">इस अध्याय के लिए अभी कोई PDF अपलोड नहीं की गई है।</div>`;
+      } else {
+        pdfList.innerHTML = chapPdfs.map((pdf) => `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 font-extrabold text-xs flex items-center justify-center shrink-0">PDF</div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">वर्ष: ${pdf.year}</span>
+                <h4 class="font-bold text-slate-900 text-sm truncate mt-1">${pdf.title}</h4>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="viewPdf('${pdf.id}')" class="bg-[#1a3c8b] hover:bg-[#0f2964] text-white text-xs font-bold px-3 py-2 rounded-lg">पढ़ें</button>
+              ${isAdmin ? `
+                <button onclick="editItem('pdf','${pdf.id}')" class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-2 rounded-lg">✏️</button>
+                <button onclick="deleteItem('pdf','${pdf.id}')" class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-2 rounded-lg">🗑️</button>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
 
-        function openPdfDatabase() {
-            return new Promise((resolve) => {
-                if (!window.indexedDB) {
-                    resolve(null);
-                    return;
-                }
-                const request = indexedDB.open(IDB_NAME, 1);
-                request.onupgradeneeded = (e) => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains(IDB_STORE)) {
-                        db.createObjectStore(IDB_STORE, { keyPath: "id" });
-                    }
-                };
-                request.onsuccess = (e) => {
-                    idbInstance = e.target.result;
-                    resolve(idbInstance);
-                };
-                request.onerror = () => resolve(null);
-            });
-        }
-
-        function savePdfBlobToIDB(id, blob, fileName) {
-            return new Promise((resolve, reject) => {
-                if (!idbInstance) {
-                    reject("IndexedDB unavailable");
-                    return;
-                }
-                const tx = idbInstance.transaction([IDB_STORE], "readwrite");
-                const store = tx.objectStore(IDB_STORE);
-                const req = store.put({ id, blob, fileName, savedAt: Date.now() });
-                req.onsuccess = () => resolve(true);
-                req.onerror = (err) => reject(err);
-            });
-        }
-
-        function getPdfBlobFromIDB(id) {
-            return new Promise((resolve) => {
-                if (!idbInstance) {
-                    resolve(null);
-                    return;
-                }
-                const tx = idbInstance.transaction([IDB_STORE], "readonly");
-                const store = tx.objectStore(IDB_STORE);
-                const req = store.get(id);
-                req.onsuccess = () => resolve(req.result || null);
-                req.onerror = () => resolve(null);
-            });
-        }
-
-        function deletePdfBlobFromIDB(id) {
-            return new Promise((resolve) => {
-                if (!idbInstance) {
-                    resolve();
-                    return;
-                }
-                const tx = idbInstance.transaction([IDB_STORE], "readwrite");
-                tx.objectStore(IDB_STORE).delete(id);
-                tx.oncomplete = () => resolve();
-            });
-        }
-
-        // Application State
-        let state = {
-            chapters: [],
-            pdfs: [],      // { id, chapterId, title, yearTag, note, sourceType: 'local'|'url', fileName, url, createdAt }
-            questions: [], // { id, chapterId, year, type, marks, question, solution }
-            activeTab: "chapters",
-            activeChapterId: null,
-            chapterSubTab: "all", // 'all' | 'pdfs' | 'qa'
-            selectedYearFilter: "2026",
-            isAdminUnlocked: false,
-            activeAdminTool: "pdf",
-            fontSizeIndex: 1,
-            revealedSolutions: {}
-        };
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    state.chapters = Array.isArray(parsed.chapters) && parsed.chapters.length ? parsed.chapters : JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
-                    state.pdfs = Array.isArray(parsed.pdfs) ? parsed.pdfs : [];
-                    state.questions = Array.isArray(parsed.questions) ? parsed.questions : JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
-                    return;
-                }
-            } catch (e) {
-                console.warn("Storage load fallback:", e);
-            }
-            state.chapters = JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
-            state.pdfs = [];
-            state.questions = JSON.parse(JSON.stringify(DEFAULT_QUESTIONS));
-            saveState();
-        }
-
-        function saveState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify({
-                    chapters: state.chapters,
-                    pdfs: state.pdfs,
-                    questions: state.questions,
-                    updatedAt: Date.now()
-                }));
-            } catch (e) {
-                console.warn("Storage write warning:", e);
-            }
-        }
-
-        // ==========================================
-        // 3. MATH & HINDI TEXT RENDERER
-        // ==========================================
-        function formatRichHindiMath(text) {
-            if (!text) return "";
-            let safe = text
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;");
-            safe = safe.replace(/\*\*(.*?)\*\*/g, "<strong class='font-extrabold text-slate-900'>$1</strong>");
-            safe = safe.replace(/\n/g, "<br>");
-            return safe;
-        }
-
-        window.renderAllMath = function () {
-            if (window.renderMathInElement) {
-                try {
-                    renderMathInElement(document.body, {
-                        delimiters: [
-                            { left: "$$", right: "$$", display: true },
-                            { left: "$", right: "$", display: false }
-                        ],
-                        throwOnError: false
-                    });
-                } catch (e) { }
-            }
-        };
-
-        // ==========================================
-        // 4. CHAPTER DIRECTORY & CHAPTER DETAIL VIEWS
-        // ==========================================
-        window.renderChapterGrid = function () {
-            const container = document.getElementById("chaptersGridContainer");
-            const searchVal = (document.getElementById("chapterSearchInput")?.value || "").trim().toLowerCase();
-            if (!container) return;
-
-            const filtered = state.chapters.filter(ch =>
-                ch.titleHi.toLowerCase().includes(searchVal) ||
-                (ch.titleEn && ch.titleEn.toLowerCase().includes(searchVal)) ||
-                String(ch.num).includes(searchVal)
-            );
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-8 text-center border border-slate-200">
-                        <p class="text-sm font-bold text-slate-700">कोई अध्याय नहीं मिला। कृपया दूसरा शब्द खोजें।</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filtered.map(ch => {
-                const pdfCount = state.pdfs.filter(p => p.chapterId === ch.id).length;
-                const qaCount = state.questions.filter(q => q.chapterId === ch.id).length;
-                const hasContent = pdfCount > 0 || qaCount > 0;
-
-                return `
-                    <div onclick="openChapterDetail('${ch.id}')"
-                         class="bg-white rounded-2xl p-4 shadow-2xs border transition cursor-pointer flex flex-col justify-between gap-3 active:scale-[0.99] ${
-                             hasContent ? "border-brandBlue-900/25 hover:border-brandOrange-500" : "border-slate-200 hover:border-brandBlue-600"
-                         }">
-                        <div class="flex items-start gap-3">
-                            <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${
-                                hasContent ? "bg-brandBlue-900 text-white" : "bg-slate-100 text-slate-700"
-                            }">
-                                ${ch.num}
-                            </div>
-                            <div class="min-w-0 flex-1">
-                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-                                    ${ch.titleHi}
-                                </h3>
-                                ${ch.titleEn ? `<p class="text-[11px] text-slate-500 mt-0.5 truncate">${ch.titleEn}</p>` : ""}
-                            </div>
-                        </div>
-
-                        <div class="flex items-center justify-between pt-2 border-t border-slate-100 text-[11px] font-bold">
-                            <div class="flex items-center gap-1.5">
-                                <span class="px-2 py-0.5 rounded-lg ${pdfCount > 0 ? "bg-orange-100 text-brandOrange-700" : "bg-slate-100 text-slate-500"}">
-                                    📄 ${pdfCount} PDF
-                                </span>
-                                <span class="px-2 py-0.5 rounded-lg ${qaCount > 0 ? "bg-blue-50 text-brandBlue-900" : "bg-slate-100 text-slate-500"}">
-                                    ✍️ ${qaCount} प्रश्न
-                                </span>
-                            </div>
-                            <span class="text-brandBlue-900 font-extrabold">खोलें →</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        };
-
-        window.openChapterDetail = function (chapterId) {
-            state.activeChapterId = chapterId;
-            document.getElementById("chapterDirectoryView").classList.add("hidden");
-            document.getElementById("chapterDetailView").classList.remove("hidden");
-            closeInlinePdfViewer();
-
-            const ch = state.chapters.find(c => c.id === chapterId);
-            if (!ch) return;
-
-            const pdfs = state.pdfs.filter(p => p.chapterId === chapterId);
-            const qas = state.questions.filter(q => q.chapterId === chapterId);
-
-            document.getElementById("activeChapterHeaderInfo").innerHTML = `
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="px-2.5 py-0.5 rounded-lg bg-brandOrange-500 text-white text-xs font-extrabold">
-                        अध्याय ${ch.num}
-                    </span>
-                    <span class="text-xs text-blue-200 font-semibold">${pdfs.length} PDF • ${qas.length} संपादित प्रश्न-उत्तर</span>
+      // Render Q&As
+      if (chapQas.length === 0) {
+        qaList.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-5 text-center text-xs text-slate-500">इस अध्याय में अभी कोई लिखित प्रश्न-उत्तर नहीं जोड़ा गया है।</div>`;
+      } else {
+        qaList.innerHTML = chapQas.map((qa, idx) => `
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm selectable">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="bg-[#1a3c8b] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">प्रश्न ${idx + 1}</span>
+                <span class="bg-orange-50 text-[#e85d22] text-[11px] font-extrabold px-2.5 py-0.5 rounded-md">WBBSE ${qa.year}</span>
+                <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2 py-0.5 rounded-md">${qa.marks} अंक</span>
+              </div>
+              ${isAdmin ? `
+                <div class="flex items-center gap-1.5">
+                  <button onclick="editItem('qa','${qa.id}')" class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-lg">✏️ Edit</button>
+                  <button onclick="deleteItem('qa','${qa.id}')" class="bg-rose-100 text-rose-700 text-xs font-bold px-2.5 py-1 rounded-lg">🗑️</button>
                 </div>
-                <h2 class="text-lg sm:text-2xl font-extrabold mt-1.5 leading-snug">${ch.titleHi}</h2>
-                ${ch.titleEn ? `<p class="text-xs sm:text-sm text-blue-200 mt-0.5">${ch.titleEn}</p>` : ""}
-            `;
+              ` : ""}
+            </div>
+            <p class="font-bold text-slate-900 dynamic-text leading-relaxed mt-2">${qa.question}</p>
+            <details class="mt-3 bg-emerald-50/70 border border-emerald-200 rounded-xl p-3">
+              <summary class="cursor-pointer text-xs font-extrabold text-emerald-800">✅ चरणबद्ध हल देखें (View Solution)</summary>
+              <div class="mt-2.5 pt-2.5 border-t border-emerald-200 text-slate-800 dynamic-text whitespace-pre-line leading-relaxed">${qa.answer}</div>
+            </details>
+          </div>
+        `).join("");
+      }
 
-            document.getElementById("chapterPdfCountBadge").textContent = pdfs.length;
-            document.getElementById("chapterQaCountBadge").textContent = qas.length;
+      renderMath();
+    }
 
-            // Populate Year Filter inside Chapter
-            const years = [...new Set(qas.map(q => q.year))].sort((a, b) => b.localeCompare(a));
-            const yearSelect = document.getElementById("chapterYearFilterSelect");
-            yearSelect.innerHTML = `<option value="ALL">सभी वर्ष (${qas.length})</option>` +
-                years.map(y => `<option value="${y}">${y}</option>`).join("");
+    // PDF VIEWER
+    async function viewPdf(pdfId) {
+      const pdf = appData.pdfs.find((p) => p.id === pdfId);
+      if (!pdf) return;
 
-            setChapterSubTab("all");
-            renderChapterPdfs();
-            renderChapterQuestions();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        };
+      document.getElementById("viewerPdfTitle").textContent = pdf.title;
+      const frame = document.getElementById("pdfFrame");
+      const ext = document.getElementById("viewerExternalLink");
 
-        window.closeChapterDetail = function () {
-            state.activeChapterId = null;
-            closeInlinePdfViewer();
-            document.getElementById("chapterDetailView").classList.add("hidden");
-            document.getElementById("chapterDirectoryView").classList.remove("hidden");
-            renderChapterGrid();
-        };
+      if (pdf.sourceType === "local") {
+        const blob = await getLocalPdfBlob(pdf.id);
+        if (!blob) {
+          alert("यह PDF फाइल इस डिवाइस की लोकल मेमोरी में नहीं मिली। कृपया Google Drive लिंक का उपयोग करें।");
+          return;
+        }
+        const blobUrl = URL.createObjectURL(blob);
+        frame.src = blobUrl;
+        ext.href = blobUrl;
+      } else {
+        let embedUrl = pdf.url;
+        if (embedUrl.includes("drive.google.com/file/d/")) {
+          const match = embedUrl.match(/\/d\/([a-zA-Z0-9_-]+)/);
+          if (match) embedUrl = `https://drive.google.com/file/d/${match[1]}/preview`;
+        }
+        frame.src = embedUrl;
+        ext.href = pdf.url;
+      }
 
-        window.setChapterSubTab = function (tab) {
-            state.chapterSubTab = tab;
-            ["all", "pdfs", "qa"].forEach(t => {
-                const btn = document.getElementById(`subTabBtn-${t}`);
-                const active = t === tab;
-                btn.classList.toggle("bg-brandBlue-900", active);
-                btn.classList.toggle("text-white", active);
-                btn.classList.toggle("text-slate-600", !active);
-            });
+      document.getElementById("pdfViewerModal").classList.remove("hidden");
+    }
 
-            document.getElementById("chapterPdfsSection").classList.toggle("hidden", tab === "qa");
-            document.getElementById("chapterQaSection").classList.toggle("hidden", tab === "pdfs");
-        };
+    function closePdfViewer() {
+      document.getElementById("pdfFrame").src = "";
+      document.getElementById("pdfViewerModal").classList.add("hidden");
+    }
 
-        function renderChapterPdfs() {
-            const container = document.getElementById("chapterPdfListContainer");
-            const pdfs = state.pdfs.filter(p => p.chapterId === state.activeChapterId);
+    // YEAR FILTER
+    function renderYearChips() {
+      const years = ["2026", "2025", "2024", "2023", "2022", "2020", "2019", "2018", "2017"];
+      const container = document.getElementById("yearChips");
+      container.innerHTML = years.map((y) => `
+        <button onclick="filterByYear('${y}')" class="bg-white hover:bg-[#1a3c8b] hover:text-white border border-slate-200 text-slate-800 font-extrabold text-xs px-4 py-2 rounded-xl shadow-sm transition">
+          ${y}
+        </button>
+      `).join("");
+      filterByYear("2024");
+    }
 
-            if (pdfs.length === 0) {
-                container.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl p-5 border border-dashed border-slate-300 text-center space-y-2">
-                        <p class="text-sm font-bold text-slate-700">इस अध्याय में अभी तक कोई PDF अपलोड नहीं किया गया है।</p>
-                        <p class="text-xs text-slate-500">एडमिन बटन दबाकर आप अपने हिंदी प्रश्न-उत्तर का PDF यहाँ अपलोड या लिंक कर सकते हैं।</p>
-                        <button onclick="openAdminForCurrentChapter('pdf')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-brandOrange-500 text-white shadow-2xs no-print">
-                            + इस अध्याय का PDF अपलोड करें
-                        </button>
-                    </div>
-                `;
-                return;
-            }
+    function filterByYear(yr) {
+      const res = document.getElementById("yearResults");
+      const matchingPdfs = appData.pdfs.filter((p) => p.year.includes(yr));
+      const matchingQas = appData.qas.filter((q) => q.year.includes(yr));
 
-            container.innerHTML = pdfs.map(pdf => `
-                <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-200 flex flex-col justify-between gap-3">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-start gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center font-extrabold text-xs shrink-0">
-                                PDF
-                            </div>
-                            <div class="min-w-0">
-                                <span class="inline-block px-2 py-0.5 rounded-md bg-brandOrange-50 text-brandOrange-700 text-[10px] font-extrabold mb-1">
-                                    ${pdf.yearTag || "Hindi Q&A PDF"}
-                                </span>
-                                <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${pdf.title}</h4>
-                                ${pdf.note ? `<p class="text-xs text-slate-500 mt-0.5">${pdf.note}</p>` : ""}
-                                ${pdf.fileName ? `<p class="text-[11px] text-slate-400 font-mono mt-1 truncate">📎 ${pdf.fileName}</p>` : ""}
-                            </div>
-                        </div>
-                        ${state.isAdminUnlocked ? `
-                            <div class="flex items-center gap-1 shrink-0 no-print">
-                                <button onclick="editChapterPdf('${pdf.id}')" class="p-1.5 rounded-lg bg-blue-50 text-brandBlue-900 hover:bg-blue-100 text-xs font-bold" title="PDF संपादित करें">✏️</button>
-                                <button onclick="deleteChapterPdf('${pdf.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold" title="PDF हटाएं">🗑️</button>
-                            </div>
-                        ` : ""}
-                    </div>
+      if (matchingPdfs.length === 0 && matchingQas.length === 0) {
+        res.innerHTML = `<div class="bg-white rounded-xl p-6 text-center text-xs text-slate-500 border">वर्ष ${yr} के लिए अभी कोई प्रश्न या PDF उपलब्ध नहीं है।</div>`;
+        return;
+      }
 
-                    <div class="flex items-center gap-2 pt-2 border-t border-slate-100 no-print">
-                        <button onclick="viewPdfInline('${pdf.id}')" class="flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-brandBlue-900 hover:bg-brandBlue-800 text-white transition">
-                            👁️ ऐप में PDF खोलें
-                        </button>
-                        <button onclick="downloadOrOpenPdf('${pdf.id}')" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition">
-                            ⬇️ डाउनलोड / नया टैब
-                        </button>
-                    </div>
-                </div>
-            `).join("");
+      let html = "";
+      matchingPdfs.forEach((p) => {
+        const chap = WBBSE_CHAPTERS.find((c) => c.id === Number(p.chapterId));
+        html += `
+          <div class="bg-white border rounded-xl p-4 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-[10px] font-bold text-[#e85d22]">अध्याय ${chap?.id}: ${chap?.hi}</span>
+              <h4 class="font-bold text-sm text-slate-900">${p.title} (${p.year})</h4>
+            </div>
+            <button onclick="viewPdf('${p.id}')" class="bg-[#1a3c8b] text-white text-xs font-bold px-3.5 py-2 rounded-lg">PDF खोलें</button>
+          </div>
+        `;
+      });
+
+      matchingQas.forEach((q) => {
+        const chap = WBBSE_CHAPTERS.find((c) => c.id === Number(q.chapterId));
+        html += `
+          <div class="bg-white border rounded-xl p-4 selectable">
+            <span class="text-[10px] font-extrabold text-[#1a3c8b]">अध्याय ${chap?.id}: ${chap?.hi} • ${q.marks} अंक</span>
+            <p class="font-bold text-slate-900 dynamic-text mt-1">${q.question}</p>
+            <details class="mt-2 bg-slate-50 rounded-lg p-2.5">
+              <summary class="cursor-pointer text-xs font-bold text-emerald-700">हल देखें</summary>
+              <p class="mt-2 text-slate-700 dynamic-text whitespace-pre-line">${q.answer}</p>
+            </details>
+          </div>
+        `;
+      });
+
+      res.innerHTML = html;
+      renderMath();
+    }
+
+    // ADMIN AUTHENTICATION
+    function openAdminModal() {
+      if (isAdmin) {
+        document.getElementById("adminToolbar").classList.toggle("hidden");
+        return;
+      }
+      document.getElementById("pinInput").value = "";
+      document.getElementById("pinError").classList.add("hidden");
+      document.getElementById("adminPinModal").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("adminPinModal").classList.add("hidden");
+    }
+
+    function verifyAdminPin() {
+      const savedPin = localStorage.getItem(PIN_KEY) || "1234";
+      const entered = document.getElementById("pinInput").value.trim();
+      if (entered === savedPin) {
+        isAdmin = true;
+        closeAdminModal();
+        document.getElementById("adminToolbar").classList.remove("hidden");
+        document.getElementById("quickAddBtn").classList.remove("hidden");
+        document.getElementById("detailAdminActions").classList.remove("hidden");
+        document.getElementById("detailAdminActions").classList.add("flex");
+        document.getElementById("adminBtnLabel").textContent = "Admin Active";
+        renderChapterContent();
+      } else {
+        document.getElementById("pinError").classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      document.getElementById("adminToolbar").classList.add("hidden");
+      document.getElementById("quickAddBtn").classList.add("hidden");
+      document.getElementById("detailAdminActions").classList.add("hidden");
+      document.getElementById("adminBtnLabel").textContent = "एडमिन";
+      renderChapterContent();
+    }
+
+    function changeAdminPin() {
+      const newPin = prompt("नया 4-अंकों का Admin PIN दर्ज करें:");
+      if (newPin && newPin.trim().length >= 4) {
+        localStorage.setItem(PIN_KEY, newPin.trim());
+        alert("नया PIN सफलतापूर्वक सेव हो गया है!");
+      }
+    }
+
+    // EDITOR MODAL (ADD / EDIT)
+    function populateChapterDropdown() {
+      const sel = document.getElementById("formChapter");
+      sel.innerHTML = WBBSE_CHAPTERS.map((c) => `<option value="${c.id}">${c.id}. ${c.hi}</option>`).join("");
+    }
+
+    function setEditorMode(mode) {
+      editorMode = mode;
+      document.getElementById("pdfFields").classList.toggle("hidden", mode !== "pdf");
+      document.getElementById("qaFields").classList.toggle("hidden", mode !== "qa");
+      document.getElementById("modePdfBtn").className = mode === "pdf"
+        ? "py-2 rounded-lg text-xs font-extrabold bg-white text-[#1a3c8b] shadow"
+        : "py-2 rounded-lg text-xs font-extrabold text-slate-600";
+      document.getElementById("modeQaBtn").className = mode === "qa"
+        ? "py-2 rounded-lg text-xs font-extrabold bg-white text-[#1a3c8b] shadow"
+        : "py-2 rounded-lg text-xs font-extrabold text-slate-600";
+    }
+
+    function togglePdfSourceInput() {
+      const type = document.getElementById("formPdfSourceType").value;
+      document.getElementById("pdfLinkBox").classList.toggle("hidden", type !== "link");
+      document.getElementById("pdfLocalBox").classList.toggle("hidden", type !== "local");
+    }
+
+    function openAddModal(mode, chapId = currentChapterId) {
+      document.getElementById("editItemId").value = "";
+      document.getElementById("editorModalTitle").textContent = "+ नया PDF / प्रश्न जोड़ें";
+      document.getElementById("formChapter").value = chapId;
+      document.getElementById("formPdfTitle").value = "";
+      document.getElementById("formPdfUrl").value = "";
+      document.getElementById("formQuestion").value = "";
+      document.getElementById("formAnswer").value = "";
+      setEditorMode(mode);
+      document.getElementById("editorModal").classList.remove("hidden");
+    }
+
+    function editItem(type, id) {
+      document.getElementById("editItemId").value = id;
+      document.getElementById("editorModalTitle").textContent = "✏️ संपादित करें (Edit)";
+      setEditorMode(type);
+
+      if (type === "pdf") {
+        const item = appData.pdfs.find((p) => p.id === id);
+        document.getElementById("formChapter").value = item.chapterId;
+        document.getElementById("formYear").value = item.year;
+        document.getElementById("formPdfTitle").value = item.title;
+        document.getElementById("formPdfSourceType").value = item.sourceType || "link";
+        document.getElementById("formPdfUrl").value = item.url || "";
+        togglePdfSourceInput();
+      } else {
+        const item = appData.qas.find((q) => q.id === id);
+        document.getElementById("formChapter").value = item.chapterId;
+        document.getElementById("formYear").value = item.year;
+        document.getElementById("formMarks").value = item.marks;
+        document.getElementById("formQuestion").value = item.question;
+        document.getElementById("formAnswer").value = item.answer;
+      }
+      document.getElementById("editorModal").classList.remove("hidden");
+    }
+
+    function closeEditorModal() {
+      document.getElementById("editorModal").classList.add("hidden");
+    }
+
+    async function saveEditorItem() {
+      const editId = document.getElementById("editItemId").value;
+      const chapterId = Number(document.getElementById("formChapter").value);
+      const year = document.getElementById("formYear").value.trim() || "2026";
+
+      if (editorMode === "pdf") {
+        const title = document.getElementById("formPdfTitle").value.trim();
+        const sourceType = document.getElementById("formPdfSourceType").value;
+        const url = document.getElementById("formPdfUrl").value.trim();
+        const fileInput = document.getElementById("formPdfFile");
+
+        if (!title) return alert("कृपया PDF का शीर्षक लिखें।");
+        const id = editId || "pdf-" + Date.now();
+
+        if (sourceType === "local" && fileInput.files.length > 0) {
+          await saveLocalPdfBlob(id, fileInput.files[0]);
+        } else if (sourceType === "link" && !url) {
+          return alert("कृपया Google Drive या Web PDF लिंक पेस्ट करें।");
         }
 
-        async function resolvePdfPlayableUrl(pdf) {
-            if (pdf.sourceType === "local") {
-                if (activeBlobUrls[pdf.id]) return activeBlobUrls[pdf.id];
-                const record = await getPdfBlobFromIDB(pdf.id);
-                if (record && record.blob) {
-                    const blobUrl = URL.createObjectURL(record.blob);
-                    activeBlobUrls[pdf.id] = blobUrl;
-                    return blobUrl;
-                }
-                return null;
-            }
-            // Convert standard Google Drive view link to embeddable preview link if needed
-            let url = pdf.url || "";
-            if (url.includes("drive.google.com/file/d/") && url.includes("/view")) {
-                url = url.replace(/\/view.*$/, "/preview");
-            }
-            return url;
+        const record = { id, chapterId, year, title, sourceType, url };
+        if (editId) {
+          const idx = appData.pdfs.findIndex((p) => p.id === editId);
+          appData.pdfs[idx] = record;
+        } else {
+          appData.pdfs.unshift(record);
         }
+      } else {
+        const marks = document.getElementById("formMarks").value;
+        const question = document.getElementById("formQuestion").value.trim();
+        const answer = document.getElementById("formAnswer").value.trim();
+        if (!question || !answer) return alert("कृपया प्रश्न और उत्तर दोनों लिखें।");
 
-        window.viewPdfInline = async function (pdfId) {
-            const pdf = state.pdfs.find(p => p.id === pdfId);
-            if (!pdf) return;
-
-            const playableUrl = await resolvePdfPlayableUrl(pdf);
-            if (!playableUrl) {
-                showToast("PDF फ़ाइल नहीं मिली। कृपया एडमिन मोड से पुनः अपलोड करें।", "⚠️");
-                return;
-            }
-
-            document.getElementById("viewerPdfTitle").textContent = pdf.title;
-            document.getElementById("viewerPdfSubtitle").textContent = pdf.yearTag || "eDU Brain Education Hindi PDF";
-            document.getElementById("pdfViewerIframe").src = playableUrl;
-            document.getElementById("viewerOpenNewTabBtn").href = playableUrl;
-
-            const card = document.getElementById("inlinePdfViewerCard");
-            card.classList.remove("hidden");
-            card.scrollIntoView({ behavior: "smooth" });
-        };
-
-        window.closeInlinePdfViewer = function () {
-            const card = document.getElementById("inlinePdfViewerCard");
-            const iframe = document.getElementById("pdfViewerIframe");
-            if (card) card.classList.add("hidden");
-            if (iframe) iframe.src = "";
-        };
-
-        window.downloadOrOpenPdf = async function (pdfId) {
-            const pdf = state.pdfs.find(p => p.id === pdfId);
-            if (!pdf) return;
-            const playableUrl = await resolvePdfPlayableUrl(pdf);
-            if (!playableUrl) {
-                showToast("PDF फ़ाइल उपलब्ध नहीं है।", "⚠️");
-                return;
-            }
-            window.open(playableUrl, "_blank", "noopener");
-        };
-
-        function createQaCardHTML(q, showChapterBadge = false) {
-            const isRevealed = !!state.revealedSolutions[q.id];
-            const ch = state.chapters.find(c => c.id === q.chapterId);
-
-            return `
-                <article class="bg-white rounded-2xl p-4 sm:p-5 shadow-2xs border border-slate-200 hover:border-brandBlue-200 transition print-card">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            ${showChapterBadge && ch ? `<span class="px-2.5 py-0.5 rounded-lg bg-brandOrange-100 text-brandOrange-800 text-xs font-extrabold">अध्याय ${ch.num}: ${ch.titleHi}</span>` : ""}
-                            ${q.year ? `<span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-900 text-white text-xs font-extrabold">माध्यमिक ${q.year}</span>` : ""}
-                            <span class="px-2.5 py-0.5 rounded-lg bg-brandBlue-50 text-brandBlue-900 border border-brandBlue-200/70 text-xs font-bold">
-                                ${q.type}
-                            </span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-xs font-extrabold">
-                                ${q.marks} अंक
-                            </span>
-                            ${state.isAdminUnlocked ? `
-                                <button onclick="editQaItem('${q.id}')" class="p-1.5 rounded-lg bg-blue-50 text-brandBlue-900 hover:bg-blue-100 text-xs font-bold no-print" title="प्रश्न संपादित करें">✏️</button>
-                                <button onclick="deleteQaItem('${q.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold no-print" title="प्रश्न हटाएं">🗑️</button>
-                            ` : ""}
-                        </div>
-                    </div>
-
-                    <div class="text-slate-900 font-semibold leading-relaxed">
-                        ${formatRichHindiMath(q.question)}
-                    </div>
-
-                    <div class="mt-3.5 pt-2.5 border-t border-dashed border-slate-200 flex items-center justify-between no-print">
-                        <button onclick="toggleSolution('${q.id}')"
-                                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition shadow-2xs ${
-                                    isRevealed
-                                    ? "bg-slate-800 text-white hover:bg-slate-700"
-                                    : "bg-emerald-600 text-white hover:bg-emerald-700"
-                                }">
-                            <span>${isRevealed ? "🙈 उत्तर छुपाएं" : "💡 चरणबद्ध हल देखें"}</span>
-                        </button>
-                        <span class="text-[11px] text-slate-400 font-semibold hidden sm:inline">eDU Brain Maths</span>
-                    </div>
-
-                    <div class="solution-content ${isRevealed ? "block" : "hidden"} mt-3 p-3.5 sm:p-4 rounded-xl bg-emerald-50/75 border-l-4 border-emerald-600 text-slate-800">
-                        <div class="text-xs font-extrabold text-emerald-800 mb-1.5">✅ बोर्ड मानक हल (Step-by-Step Solution):</div>
-                        <div class="leading-relaxed">
-                            ${formatRichHindiMath(q.solution)}
-                        </div>
-                    </div>
-                </article>
-            `;
+        const id = editId || "qa-" + Date.now();
+        const record = { id, chapterId, year, marks, question, answer };
+        if (editId) {
+          const idx = appData.qas.findIndex((q) => q.id === editId);
+          appData.qas[idx] = record;
+        } else {
+          appData.qas.unshift(record);
         }
+      }
 
-        window.renderChapterQuestions = function () {
-            const container = document.getElementById("chapterQuestionsContainer");
-            const searchQuery = (document.getElementById("chapterQaSearchInput")?.value || "").trim().toLowerCase();
-            const yearFilter = document.getElementById("chapterYearFilterSelect")?.value || "ALL";
-            if (!container) return;
+      saveData();
+      closeEditorModal();
+      renderChapters();
+      if (!document.getElementById("view-chapter-detail").classList.contains("hidden")) {
+        renderChapterContent();
+      }
+    }
 
-            let list = state.questions.filter(q => q.chapterId === state.activeChapterId);
-            if (yearFilter !== "ALL") {
-                list = list.filter(q => q.year === yearFilter);
-            }
-            if (searchQuery) {
-                list = list.filter(q =>
-                    q.question.toLowerCase().includes(searchQuery) ||
-                    q.solution.toLowerCase().includes(searchQuery) ||
-                    (q.year && q.year.toLowerCase().includes(searchQuery))
-                );
-            }
+    function deleteItem(type, id) {
+      if (!confirm("क्या आप वाकई इसे हटाना चाहते हैं?")) return;
+      if (type === "pdf") {
+        appData.pdfs = appData.pdfs.filter((p) => p.id !== id);
+      } else {
+        appData.qas = appData.qas.filter((q) => q.id !== id);
+      }
+      saveData();
+      renderChapters();
+      renderChapterContent();
+    }
 
-            if (list.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-6 text-center border border-slate-200 space-y-2">
-                        <p class="text-sm font-bold text-slate-700">इस फ़िल्टर में कोई संपादित प्रश्न नहीं है।</p>
-                        <button onclick="openAdminForCurrentChapter('qa')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-brandBlue-900 text-white no-print">
-                            + इस अध्याय में हिंदी प्रश्न-उत्तर जोड़ें
-                        </button>
-                    </div>
-                `;
-                return;
-            }
+    // EXPORT / IMPORT JSON
+    function exportDataJSON() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `edubrain-maths10-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+    }
 
-            container.innerHTML = list.map(q => createQaCardHTML(q, false)).join("");
-            window.renderAllMath();
-        };
-
-        // ==========================================
-        // 5. YEAR-WISE FILTER VIEW
-        // ==========================================
-        function renderYearFilterView() {
-            const chipsContainer = document.getElementById("yearFilterChips");
-            const resultsContainer = document.getElementById("yearFilteredResults");
-            if (!chipsContainer || !resultsContainer) return;
-
-            const defaultYears = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017"];
-            const dynamicYears = state.questions.map(q => q.year).filter(Boolean);
-            const allYears = [...new Set([...dynamicYears, ...defaultYears])].sort((a, b) => b.localeCompare(a));
-
-            if (!allYears.includes(state.selectedYearFilter) && allYears.length > 0) {
-                state.selectedYearFilter = allYears[0];
-            }
-
-            chipsContainer.innerHTML = allYears.map(yr => {
-                const count = state.questions.filter(q => q.year === yr).length;
-                const active = yr === state.selectedYearFilter;
-                return `
-                    <button onclick="selectYearFilter('${yr}')"
-                            class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition flex items-center gap-1.5 ${
-                                active ? "bg-brandBlue-900 text-white border-brandBlue-900" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                            }">
-                        <span>${yr}</span>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] ${active ? "bg-brandOrange-500 text-white" : "bg-slate-200 text-slate-600"}">${count}</span>
-                    </button>
-                `;
-            }).join("");
-
-            const filtered = state.questions.filter(q => q.year === state.selectedYearFilter);
-            if (filtered.length === 0) {
-                resultsContainer.innerHTML = `
-                    <div class="bg-white rounded-2xl p-8 text-center border border-slate-200 space-y-2">
-                        <p class="text-sm font-bold text-slate-800">वर्ष ${state.selectedYearFilter} के लिए अभी कोई प्रश्न टाइप नहीं किया गया है।</p>
-                        <p class="text-xs text-slate-500">अध्यायवार सेक्शन में जाकर आप किसी भी अध्याय का PDF या प्रश्न जोड़ सकते हैं।</p>
-                    </div>
-                `;
-                return;
-            }
-
-            resultsContainer.innerHTML = filtered.map(q => createQaCardHTML(q, true)).join("");
-            window.renderAllMath();
+    function importDataJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed.pdfs && parsed.qas) {
+            appData = parsed;
+            saveData();
+            renderChapters();
+            alert("डेटा सफलतापूर्वक लोड हो गया!");
+          }
+        } catch {
+          alert("गलत JSON फाइल!");
         }
-
-        window.selectYearFilter = function (yr) {
-            state.selectedYearFilter = yr;
-            renderYearFilterView();
-        };
-
-        // ==========================================
-        // 6. NAVIGATION, FONT SCALING & SOLUTION TOGGLES
-        // ==========================================
-        window.switchTab = function (tabName) {
-            state.activeTab = tabName;
-            ["chapters", "years", "syllabus", "admin"].forEach(t => {
-                document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
-            });
-
-            document.querySelectorAll(".nav-tab").forEach(btn => {
-                const active = btn.dataset.tab === tabName;
-                btn.classList.toggle("bg-brandOrange-500", active);
-                btn.classList.toggle("text-white", active);
-                btn.classList.toggle("text-blue-200", !active);
-            });
-
-            document.querySelectorAll(".mobile-nav-btn").forEach(btn => {
-                const active = btn.dataset.mobileTab === tabName;
-                btn.classList.toggle("text-brandBlue-900", active);
-                btn.classList.toggle("font-bold", active);
-                btn.classList.toggle("text-slate-500", !active);
-                btn.classList.toggle("font-medium", !active);
-            });
-
-            if (tabName === "chapters") {
-                if (state.activeChapterId) {
-                    openChapterDetail(state.activeChapterId);
-                } else {
-                    renderChapterGrid();
-                }
-            }
-            if (tabName === "years") renderYearFilterView();
-            if (tabName === "admin") renderAdminAll();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        };
-
-        window.toggleSolution = function (qId) {
-            state.revealedSolutions[qId] = !state.revealedSolutions[qId];
-            if (state.activeTab === "chapters" && state.activeChapterId) renderChapterQuestions();
-            if (state.activeTab === "years") renderYearFilterView();
-        };
-
-        window.toggleAllSolutions = function (show) {
-            state.questions.forEach(q => { state.revealedSolutions[q.id] = show; });
-            if (state.activeTab === "chapters" && state.activeChapterId) renderChapterQuestions();
-            if (state.activeTab === "years") renderYearFilterView();
-            showToast(show ? "सभी उत्तर दिखाए गए" : "अभ्यास मोड: सभी उत्तर छुपाए गए");
-        };
-
-        const SCALE_CLASSES = ["reader-scale-sm", "reader-scale-md", "reader-scale-lg", "reader-scale-xl"];
-        window.changeFontSize = function (delta) {
-            state.fontSizeIndex = Math.max(0, Math.min(SCALE_CLASSES.length - 1, state.fontSizeIndex + delta));
-            applyFontScale();
-        };
-        window.resetFontSize = function () {
-            state.fontSizeIndex = 1;
-            applyFontScale();
-        };
-        function applyFontScale() {
-            ["chapterQuestionsContainer", "yearFilteredResults"].forEach(id => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                SCALE_CLASSES.forEach(c => el.classList.remove(c));
-                el.classList.add(SCALE_CLASSES[state.fontSizeIndex]);
-            });
-        }
-
-        // ==========================================
-        // 7. ADMIN STUDIO: AUTH, PDF UPLOAD/EDIT, QA EDIT, CHAPTERS
-        // ==========================================
-        function getAdminPin() {
-            try { return localStorage.getItem(PIN_KEY) || "1234"; } catch (e) { return "1234"; }
-        }
-
-        window.handleAdminNavClick = function () {
-            if (state.isAdminUnlocked) {
-                switchTab("admin");
-            } else {
-                document.getElementById("pinErrorMsg").classList.add("hidden");
-                document.getElementById("pinInput").value = "";
-                document.getElementById("pinModal").classList.remove("hidden");
-                setTimeout(() => document.getElementById("pinInput").focus(), 100);
-            }
-        };
-
-        window.closePinModal = function () {
-            document.getElementById("pinModal").classList.add("hidden");
-        };
-
-        window.verifyPin = function () {
-            const val = document.getElementById("pinInput").value.trim();
-            if (val === getAdminPin()) {
-                state.isAdminUnlocked = true;
-                closePinModal();
-                document.getElementById("adminBtnIcon").textContent = "✏️";
-                document.getElementById("adminBtnLabel").textContent = "एडमिन स्टूडियो";
-                switchTab("admin");
-                showToast("एडमिन स्टूडियो अनलॉक हो गया!");
-            } else {
-                document.getElementById("pinErrorMsg").classList.remove("hidden");
-            }
-        };
-
-        window.lockAdminMode = function () {
-            state.isAdminUnlocked = false;
-            document.getElementById("adminBtnIcon").textContent = "🔐";
-            document.getElementById("adminBtnLabel").textContent = "एडमिन मोड";
-            switchTab("chapters");
-            showToast("छात्र मोड सक्रिय");
-        };
-
-        window.openChangePinModal = function () {
-            document.getElementById("newPinInput").value = "";
-            document.getElementById("changePinModal").classList.remove("hidden");
-        };
-
-        window.saveNewPin = function () {
-            const val = document.getElementById("newPinInput").value.trim();
-            if (val.length < 4) {
-                showToast("PIN कम से कम 4 अंकों का होना चाहिए", "⚠️");
-                return;
-            }
-            localStorage.setItem(PIN_KEY, val);
-            document.getElementById("changePinModal").classList.add("hidden");
-            showToast("नया एडमिन PIN सुरक्षित हो गया!");
-        };
-
-        window.openAdminForCurrentChapter = function (tool = "pdf") {
-            const targetChapterId = state.activeChapterId || (state.chapters[0] && state.chapters[0].id);
-            if (!state.isAdminUnlocked) {
-                handleAdminNavClick();
-                return;
-            }
-            switchTab("admin");
-            switchAdminTool(tool);
-            if (targetChapterId) {
-                document.getElementById("pdfFormChapterSelect").value = targetChapterId;
-                document.getElementById("qaFormChapterSelect").value = targetChapterId;
-            }
-        };
-
-        window.switchAdminTool = function (tool) {
-            state.activeAdminTool = tool;
-            ["pdf", "qa", "chapters"].forEach(t => {
-                const btn = document.getElementById(`adminToolTab-${t}`);
-                const sec = document.getElementById(`adminToolSection-${t}`);
-                const active = t === tool;
-                btn.classList.toggle("bg-brandOrange-500", active);
-                btn.classList.toggle("text-white", active);
-                btn.classList.toggle("text-slate-700", !active);
-                sec.classList.toggle("hidden", !active);
-            });
-            renderAdminAll();
-        };
-
-        function populateAllChapterDropdowns() {
-            const optionsHTML = state.chapters.map(ch =>
-                `<option value="${ch.id}">अध्याय ${ch.num}: ${ch.titleHi}</option>`
-            ).join("");
-
-            ["pdfFormChapterSelect", "qaFormChapterSelect"].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    const prev = el.value;
-                    el.innerHTML = optionsHTML;
-                    if (prev && state.chapters.some(c => c.id === prev)) el.value = prev;
-                }
-            });
-
-            const filterHTML = `<option value="ALL">सभी अध्याय (All Chapters)</option>` + optionsHTML;
-            ["adminPdfChapterFilter", "adminQaChapterFilter"].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    const prev = el.value;
-                    el.innerHTML = filterHTML;
-                    if (prev) el.value = prev;
-                }
-            });
-        }
-
-        function renderAdminAll() {
-            populateAllChapterDropdowns();
-            renderAdminPdfList();
-            renderAdminQaList();
-            renderAdminChaptersManageList();
-        }
-
-        // --- PDF CRUD ---
-        window.saveChapterPdf = async function () {
-            const editId = document.getElementById("editingPdfId").value;
-            const chapterId = document.getElementById("pdfFormChapterSelect").value;
-            const title = document.getElementById("pdfFormTitleInput").value.trim();
-            const yearTag = document.getElementById("pdfFormYearTagInput").value.trim();
-            const note = document.getElementById("pdfFormNoteInput").value.trim();
-            const fileInput = document.getElementById("pdfFileInput");
-            const urlInput = document.getElementById("pdfUrlInput").value.trim();
-            const file = fileInput.files && fileInput.files[0];
-
-            if (!title) {
-                showToast("कृपया PDF का शीर्षक लिखें।", "⚠️");
-                return;
-            }
-
-            if (!editId && !file && !urlInput) {
-                showToast("कृपया एक PDF फ़ाइल चुनें या PDF लिंक पेस्ट करें।", "⚠️");
-                return;
-            }
-
-            const pdfId = editId || ("pdf-" + Date.now());
-            let existing = editId ? state.pdfs.find(p => p.id === editId) : null;
-
-            let sourceType = existing ? existing.sourceType : (file ? "local" : "url");
-            let fileName = existing ? existing.fileName : "";
-            let url = existing ? existing.url : "";
-
-            if (file) {
-                try {
-                    await savePdfBlobToIDB(pdfId, file, file.name);
-                    if (activeBlobUrls[pdfId]) {
-                        URL.revokeObjectURL(activeBlobUrls[pdfId]);
-                        delete activeBlobUrls[pdfId];
-                    }
-                    sourceType = "local";
-                    fileName = file.name;
-                    url = "";
-                } catch (err) {
-                    showToast("PDF फ़ाइल सहेजने में त्रुटि हुई।", "⚠️");
-                    return;
-                }
-            } else if (urlInput) {
-                sourceType = "url";
-                url = urlInput;
-                fileName = "";
-            }
-
-            const record = {
-                id: pdfId,
-                chapterId,
-                title,
-                yearTag: yearTag || "Hindi Q&A PDF",
-                note,
-                sourceType,
-                fileName,
-                url,
-                updatedAt: Date.now()
-            };
-
-            if (existing) {
-                const idx = state.pdfs.findIndex(p => p.id === editId);
-                state.pdfs[idx] = record;
-                showToast("अध्याय PDF अपडेट कर दिया गया!");
-            } else {
-                state.pdfs.unshift(record);
-                showToast("नया हिंदी PDF अध्याय में जुड़ गया!");
-            }
-
-            saveState();
-            resetPdfForm();
-            renderAdminAll();
-        };
-
-        window.editChapterPdf = function (pdfId) {
-            const pdf = state.pdfs.find(p => p.id === pdfId);
-            if (!pdf) return;
-
-            if (!state.isAdminUnlocked) {
-                handleAdminNavClick();
-                return;
-            }
-
-            switchTab("admin");
-            switchAdminTool("pdf");
-
-            document.getElementById("editingPdfId").value = pdf.id;
-            document.getElementById("pdfFormChapterSelect").value = pdf.chapterId;
-            document.getElementById("pdfFormTitleInput").value = pdf.title;
-            document.getElementById("pdfFormYearTagInput").value = pdf.yearTag || "";
-            document.getElementById("pdfFormNoteInput").value = pdf.note || "";
-            document.getElementById("pdfUrlInput").value = pdf.sourceType === "url" ? (pdf.url || "") : "";
-            document.getElementById("pdfFileInput").value = "";
-
-            document.getElementById("pdfEditorBadge").textContent = "PDF संपादित हो रहा है";
-            document.getElementById("pdfEditorTitle").textContent = "PDF विवरण या फ़ाइल बदलें (Edit / Replace PDF)";
-            document.getElementById("savePdfBtnText").textContent = "PDF अपडेट सुरक्षित करें";
-            document.getElementById("cancelPdfEditBtn").classList.remove("hidden");
-            document.getElementById("existingPdfFileHint").textContent = pdf.fileName
-                ? `वर्तमान फ़ाइल: ${pdf.fileName} (बदलने के लिए नई फ़ाइल चुनें)`
-                : "नया PDF अपलोड करके आप इसे बदल सकते हैं।";
-        };
-
-        window.resetPdfForm = function () {
-            document.getElementById("editingPdfId").value = "";
-            document.getElementById("pdfFormTitleInput").value = "";
-            document.getElementById("pdfFormYearTagInput").value = "2017–2026 (10 Years)";
-            document.getElementById("pdfFormNoteInput").value = "";
-            document.getElementById("pdfFileInput").value = "";
-            document.getElementById("pdfUrlInput").value = "";
-
-            document.getElementById("pdfEditorBadge").textContent = "नया अध्याय PDF जोड़ें";
-            document.getElementById("pdfEditorTitle").textContent = "हिंदी प्रश्न-उत्तर PDF अपलोड या लिंक करें";
-            document.getElementById("savePdfBtnText").textContent = "अध्याय में PDF सुरक्षित करें";
-            document.getElementById("cancelPdfEditBtn").classList.add("hidden");
-            document.getElementById("existingPdfFileHint").textContent = "सीधे डिवाइस में सुरक्षित (IndexedDB) — बिना इंटरनेट के भी खुलेगा।";
-        };
-
-        window.deleteChapterPdf = function (pdfId) {
-            showConfirmModal("PDF हटाएं?", "क्या आप इस अध्याय से यह PDF हटाना चाहते हैं?", async () => {
-                await deletePdfBlobFromIDB(pdfId);
-                if (activeBlobUrls[pdfId]) {
-                    URL.revokeObjectURL(activeBlobUrls[pdfId]);
-                    delete activeBlobUrls[pdfId];
-                }
-                state.pdfs = state.pdfs.filter(p => p.id !== pdfId);
-                saveState();
-                renderAdminAll();
-                if (state.activeChapterId) renderChapterPdfs();
-                showToast("PDF हटा दिया गया");
-            });
-        };
-
-        window.renderAdminPdfList = function () {
-            const container = document.getElementById("adminPdfListContainer");
-            const filter = document.getElementById("adminPdfChapterFilter")?.value || "ALL";
-            if (!container) return;
-
-            const list = filter === "ALL" ? state.pdfs : state.pdfs.filter(p => p.chapterId === filter);
-            if (list.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">अभी कोई PDF अपलोड नहीं किया गया है। ऊपर दिए फ़ॉर्म से अपना पहला हिंदी PDF अपलोड करें।</p>`;
-                return;
-            }
-
-            container.innerHTML = list.map(pdf => {
-                const ch = state.chapters.find(c => c.id === pdf.chapterId);
-                return `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <span class="text-[11px] font-extrabold text-brandBlue-900">${ch ? `अध्याय ${ch.num}: ${ch.titleHi}` : "अध्याय"}</span>
-                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${pdf.title}</h4>
-                            <p class="text-[11px] text-slate-500">${pdf.sourceType === "local" ? `📎 फ़ाइल: ${pdf.fileName}` : `🔗 वेब लिंक`}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editChapterPdf('${pdf.id}')" class="px-2.5 py-1.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 text-xs font-bold">एडिट</button>
-                            <button onclick="deleteChapterPdf('${pdf.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">हटाएं</button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        };
-
-        // --- EDITABLE HINDI Q&A CRUD ---
-        window.insertMathSymbol = function (sym) {
-            const target = window.lastFocusedField || document.getElementById("qaFormQuestionText");
-            if (!target) return;
-            const start = target.selectionStart || 0;
-            const end = target.selectionEnd || 0;
-            target.value = target.value.slice(0, start) + sym + target.value.slice(end);
-            target.focus();
-            target.selectionStart = target.selectionEnd = start + sym.length;
-        };
-
-        window.saveQaItem = function () {
-            const editId = document.getElementById("editingQaId").value;
-            const chapterId = document.getElementById("qaFormChapterSelect").value;
-            const year = document.getElementById("qaFormYearInput").value.trim() || "2026";
-            const type = document.getElementById("qaFormTypeSelect").value;
-            const marks = parseInt(document.getElementById("qaFormMarksInput").value, 10) || 1;
-            const question = document.getElementById("qaFormQuestionText").value.trim();
-            const solution = document.getElementById("qaFormSolutionText").value.trim();
-
-            if (!question || !solution) {
-                showToast("कृपया हिंदी प्रश्न और चरणबद्ध हल दोनों लिखें।", "⚠️");
-                return;
-            }
-
-            if (editId) {
-                const idx = state.questions.findIndex(q => q.id === editId);
-                if (idx !== -1) {
-                    state.questions[idx] = { ...state.questions[idx], chapterId, year, type, marks, question, solution };
-                }
-                showToast("प्रश्न और हल अपडेट कर दिए गए!");
-            } else {
-                state.questions.unshift({
-                    id: "qa-" + Date.now(),
-                    chapterId, year, type, marks, question, solution
-                });
-                showToast("नया हिंदी प्रश्न-उत्तर सुरक्षित हो गया!");
-            }
-
-            saveState();
-            resetQaForm();
-            renderAdminAll();
-        };
-
-        window.editQaItem = function (qaId) {
-            const q = state.questions.find(item => item.id === qaId);
-            if (!q) return;
-
-            if (!state.isAdminUnlocked) {
-                handleAdminNavClick();
-                return;
-            }
-
-            switchTab("admin");
-            switchAdminTool("qa");
-
-            document.getElementById("editingQaId").value = q.id;
-            document.getElementById("qaFormChapterSelect").value = q.chapterId;
-            document.getElementById("qaFormYearInput").value = q.year || "2026";
-            document.getElementById("qaFormTypeSelect").value = q.type;
-            document.getElementById("qaFormMarksInput").value = q.marks || 2;
-            document.getElementById("qaFormQuestionText").value = q.question;
-            document.getElementById("qaFormSolutionText").value = q.solution;
-
-            document.getElementById("qaEditorBadge").textContent = "प्रश्न संपादित हो रहा है";
-            document.getElementById("qaEditorTitle").textContent = "हिंदी प्रश्न एवं उत्तर संपादित करें";
-            document.getElementById("saveQaBtnText").textContent = "अपडेट सुरक्षित करें";
-            document.getElementById("cancelQaEditBtn").classList.remove("hidden");
-            document.getElementById("qaEditorCard").scrollIntoView({ behavior: "smooth" });
-        };
-
-        window.resetQaForm = function () {
-            document.getElementById("editingQaId").value = "";
-            document.getElementById("qaFormQuestionText").value = "";
-            document.getElementById("qaFormSolutionText").value = "";
-            document.getElementById("qaEditorBadge").textContent = "नया हिंदी प्रश्न";
-            document.getElementById("qaEditorTitle").textContent = "हिंदी प्रश्न एवं चरणबद्ध हल जोड़ें / संपादित करें";
-            document.getElementById("saveQaBtnText").textContent = "प्रश्न एवं उत्तर सुरक्षित करें";
-            document.getElementById("cancelQaEditBtn").classList.add("hidden");
-        };
-
-        window.deleteQaItem = function (qaId) {
-            showConfirmModal("प्रश्न हटाएं?", "क्या आप इस प्रश्न और इसके उत्तर को स्थायी रूप से हटाना चाहते हैं?", () => {
-                state.questions = state.questions.filter(q => q.id !== qaId);
-                saveState();
-                renderAdminAll();
-                if (state.activeChapterId) renderChapterQuestions();
-                showToast("प्रश्न हटा दिया गया");
-            });
-        };
-
-        window.renderAdminQaList = function () {
-            const container = document.getElementById("adminQaListContainer");
-            const filter = document.getElementById("adminQaChapterFilter")?.value || "ALL";
-            if (!container) return;
-
-            const list = filter === "ALL" ? state.questions : state.questions.filter(q => q.chapterId === filter);
-            if (list.length === 0) {
-                container.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">इस चयन में कोई प्रश्न नहीं है।</p>`;
-                return;
-            }
-
-            container.innerHTML = list.map(q => {
-                const ch = state.chapters.find(c => c.id === q.chapterId);
-                return `
-                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-1.5 flex-wrap mb-1">
-                                <span class="px-2 py-0.5 rounded bg-brandBlue-900 text-white text-[10px] font-bold">${q.year}</span>
-                                <span class="text-[11px] font-extrabold text-brandOrange-700">${ch ? `अध्याय ${ch.num}: ${ch.titleHi}` : ""}</span>
-                            </div>
-                            <p class="text-xs text-slate-800 line-clamp-2 font-semibold">${q.question.replace(/</g, "&lt;")}</p>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button onclick="editQaItem('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-brandBlue-100 text-brandBlue-900 text-xs font-bold">एडिट</button>
-                            <button onclick="deleteQaItem('${q.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-xs font-bold">हटाएं</button>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        };
-
-        // --- CHAPTER MANAGEMENT & BACKUP ---
-        window.addNewChapter = function () {
-            const titleHi = document.getElementById("newChapterTitleHi").value.trim();
-            const titleEn = document.getElementById("newChapterTitleEn").value.trim();
-            if (!titleHi) {
-                showToast("कृपया अध्याय का हिंदी नाम लिखें।", "⚠️");
-                return;
-            }
-            const nextNum = state.chapters.length > 0 ? Math.max(...state.chapters.map(c => c.num)) + 1 : 1;
-            state.chapters.push({
-                id: "ch-" + Date.now(),
-                num: nextNum,
-                titleHi,
-                titleEn
-            });
-            document.getElementById("newChapterTitleHi").value = "";
-            document.getElementById("newChapterTitleEn").value = "";
-            saveState();
-            renderAdminAll();
-            showToast("नया अध्याय जोड़ दिया गया!");
-        };
-
-        window.openRenameChapterModal = function (chId) {
-            const ch = state.chapters.find(c => c.id === chId);
-            if (!ch) return;
-            document.getElementById("renameChapterId").value = ch.id;
-            document.getElementById("renameChapterTitleHi").value = ch.titleHi;
-            document.getElementById("renameChapterTitleEn").value = ch.titleEn || "";
-            document.getElementById("renameChapterModal").classList.remove("hidden");
-        };
-
-        window.saveRenamedChapter = function () {
-            const chId = document.getElementById("renameChapterId").value;
-            const titleHi = document.getElementById("renameChapterTitleHi").value.trim();
-            const titleEn = document.getElementById("renameChapterTitleEn").value.trim();
-            if (!titleHi) return;
-
-            const ch = state.chapters.find(c => c.id === chId);
-            if (ch) {
-                ch.titleHi = titleHi;
-                ch.titleEn = titleEn;
-                saveState();
-                renderAdminAll();
-                showToast("अध्याय का नाम अपडेट हो गया!");
-            }
-            document.getElementById("renameChapterModal").classList.add("hidden");
-        };
-
-        window.deleteChapter = function (chId) {
-            showConfirmModal("अध्याय हटाएं?", "क्या आप इस अध्याय और इसके प्रश्नों को हटाना चाहते हैं?", () => {
-                state.chapters = state.chapters.filter(c => c.id !== chId);
-                state.questions = state.questions.filter(q => q.chapterId !== chId);
-                state.pdfs = state.pdfs.filter(p => p.chapterId !== chId);
-                saveState();
-                renderAdminAll();
-                showToast("अध्याय हटा दिया गया");
-            });
-        };
-
-        function renderAdminChaptersManageList() {
-            const container = document.getElementById("adminChaptersManageList");
-            if (!container) return;
-            container.innerHTML = state.chapters.map(ch => `
-                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                        <span class="text-xs font-extrabold text-slate-900">अध्याय ${ch.num}: ${ch.titleHi}</span>
-                        ${ch.titleEn ? `<span class="block text-[11px] text-slate-500">${ch.titleEn}</span>` : ""}
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="openRenameChapterModal('${ch.id}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-brandBlue-900 text-xs font-bold">नाम बदलें</button>
-                        <button onclick="deleteChapter('${ch.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">हटाएं</button>
-                    </div>
-                </div>
-            `).join("");
-        }
-
-        window.exportFullBackup = function () {
-            const payload = {
-                brand: "eDU Brain Education",
-                medium: "Hindi - Class 10 WBBSE Maths",
-                exportedAt: new Date().toISOString(),
-                chapters: state.chapters,
-                pdfs: state.pdfs.filter(p => p.sourceType === "url"),
-                questions: state.questions
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = `eDU_Brain_Class10_Hindi_Maths_Backup_${new Date().toISOString().slice(0, 10)}.json`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("बैकअप फ़ाइल डाउनलोड हो गई!");
-        };
-
-        window.importFullBackup = function (event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                try {
-                    const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed.chapters)) state.chapters = parsed.chapters;
-                    if (Array.isArray(parsed.questions)) state.questions = parsed.questions;
-                    if (Array.isArray(parsed.pdfs)) {
-                        const localPdfs = state.pdfs.filter(p => p.sourceType === "local");
-                        state.pdfs = [...localPdfs, ...parsed.pdfs];
-                    }
-                    saveState();
-                    renderAdminAll();
-                    showToast("बैकअप सफलतापूर्वक लोड हो गया!");
-                } catch (err) {
-                    showToast("अमान्य JSON फ़ाइल।", "⚠️");
-                }
-                event.target.value = "";
-            };
-            reader.readAsText(file);
-        };
-
-        // Custom Confirm & Toast Helpers
-        let confirmCallback = null;
-        function showConfirmModal(title, msg, onYes) {
-            document.getElementById("confirmModalTitle").textContent = title;
-            document.getElementById("confirmModalMessage").textContent = msg;
-            confirmCallback = onYes;
-            document.getElementById("confirmModal").classList.remove("hidden");
-        }
-        window.closeConfirmModal = function () {
-            document.getElementById("confirmModal").classList.add("hidden");
-            confirmCallback = null;
-        };
-        document.getElementById("confirmModalYesBtn").onclick = function () {
-            if (confirmCallback) confirmCallback();
-            closeConfirmModal();
-        };
-
-        let toastTimer = null;
-        function showToast(msg, icon = "✅") {
-            const banner = document.getElementById("toastBanner");
-            document.getElementById("toastMessage").textContent = msg;
-            document.getElementById("toastIcon").textContent = icon;
-            banner.classList.remove("translate-x-full", "opacity-0");
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                banner.classList.add("translate-x-full", "opacity-0");
-            }, 3000);
-        }
-
-        // ==========================================
-        // 8. BOOTSTRAP APPLICATION
-        // ==========================================
-        window.addEventListener("DOMContentLoaded", async () => {
-            await openPdfDatabase();
-            loadState();
-            renderChapterGrid();
+      };
+      reader.readAsText(file);
+    }
+
+    function renderMath() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ]
         });
-    </script>
+      }
+    }
+  </script>
 </body>
 </html>
